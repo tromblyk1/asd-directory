@@ -12,7 +12,7 @@
     "city": "TAMPA",
     "citySlug": "tampa",
     "cityName": "Tampa",
-    "providers": 39,
+    "providers": 40,
     "band": "25+"
   },
   {
@@ -36,7 +36,7 @@
     "city": "JACKSONVILLE",
     "citySlug": "jacksonville",
     "cityName": "Jacksonville",
-    "providers": 23,
+    "providers": 24,
     "band": "10-24"
   },
   {
@@ -105,17 +105,17 @@
   },
   {
     "service": "aba",
-    "city": "GAINESVILLE",
-    "citySlug": "gainesville",
-    "cityName": "Gainesville",
-    "providers": 11,
+    "city": "LAKELAND",
+    "citySlug": "lakeland",
+    "cityName": "Lakeland",
+    "providers": 12,
     "band": "10-24"
   },
   {
     "service": "aba",
-    "city": "LAKELAND",
-    "citySlug": "lakeland",
-    "cityName": "Lakeland",
+    "city": "GAINESVILLE",
+    "citySlug": "gainesville",
+    "cityName": "Gainesville",
     "providers": 11,
     "band": "10-24"
   },
@@ -196,7 +196,7 @@
     "city": "CORAL SPRINGS",
     "citySlug": "coral-springs",
     "cityName": "Coral Springs",
-    "providers": 6,
+    "providers": 7,
     "band": "5-9"
   },
   {
@@ -249,6 +249,14 @@
   },
   {
     "service": "aba",
+    "city": "ST. PETERSBURG",
+    "citySlug": "st-petersburg",
+    "cityName": "St. Petersburg",
+    "providers": 5,
+    "band": "5-9"
+  },
+  {
+    "service": "aba",
     "city": "STUART",
     "citySlug": "stuart",
     "cityName": "Stuart",
@@ -289,14 +297,6 @@
   },
   {
     "service": "aba",
-    "city": "ST. PETERSBURG",
-    "citySlug": "st-petersburg",
-    "cityName": "St. Petersburg",
-    "providers": 4,
-    "band": "3-4"
-  },
-  {
-    "service": "aba",
     "city": "LAUDERHILL",
     "citySlug": "lauderhill",
     "cityName": "Lauderhill",
@@ -316,6 +316,14 @@
     "city": "ORMOND BEACH",
     "citySlug": "ormond-beach",
     "cityName": "Ormond Beach",
+    "providers": 3,
+    "band": "3-4"
+  },
+  {
+    "service": "aba",
+    "city": "POMPANO BEACH",
+    "citySlug": "pompano-beach",
+    "cityName": "Pompano Beach",
     "providers": 3,
     "band": "3-4"
   },
@@ -753,18 +761,18 @@
   },
   {
     "service": "life-skills",
-    "city": "WEST PALM BEACH",
-    "citySlug": "west-palm-beach",
-    "cityName": "West Palm Beach",
+    "city": "FORT MYERS",
+    "citySlug": "fort-myers",
+    "cityName": "Fort Myers",
     "providers": 11,
     "band": "10-24"
   },
   {
     "service": "life-skills",
-    "city": "FORT MYERS",
-    "citySlug": "fort-myers",
-    "cityName": "Fort Myers",
-    "providers": 10,
+    "city": "WEST PALM BEACH",
+    "citySlug": "west-palm-beach",
+    "cityName": "West Palm Beach",
+    "providers": 11,
     "band": "10-24"
   },
   {
@@ -897,6 +905,14 @@
   },
   {
     "service": "life-skills",
+    "city": "CORAL SPRINGS",
+    "citySlug": "coral-springs",
+    "cityName": "Coral Springs",
+    "providers": 3,
+    "band": "3-4"
+  },
+  {
+    "service": "life-skills",
     "city": "DAYTONA BEACH",
     "citySlug": "daytona-beach",
     "cityName": "Daytona Beach",
@@ -996,7 +1012,15 @@
     "city": "ORLANDO",
     "citySlug": "orlando",
     "cityName": "Orlando",
-    "providers": 6,
+    "providers": 7,
+    "band": "5-9"
+  },
+  {
+    "service": "mobile-services",
+    "city": "ST. PETERSBURG",
+    "citySlug": "st-petersburg",
+    "cityName": "St. Petersburg",
+    "providers": 5,
     "band": "5-9"
   },
   {
@@ -1004,14 +1028,6 @@
     "city": "FORT LAUDERDALE",
     "citySlug": "fort-lauderdale",
     "cityName": "Fort Lauderdale",
-    "providers": 4,
-    "band": "3-4"
-  },
-  {
-    "service": "mobile-services",
-    "city": "ST. PETERSBURG",
-    "citySlug": "st-petersburg",
-    "cityName": "St. Petersburg",
     "providers": 4,
     "band": "3-4"
   },
@@ -1044,6 +1060,14 @@
     "city": "MELBOURNE",
     "citySlug": "melbourne",
     "cityName": "Melbourne",
+    "providers": 3,
+    "band": "3-4"
+  },
+  {
+    "service": "mobile-services",
+    "city": "POMPANO BEACH",
+    "citySlug": "pompano-beach",
+    "cityName": "Pompano Beach",
     "providers": 3,
     "band": "3-4"
   },
@@ -1620,7 +1644,7 @@
     "city": "CORAL SPRINGS",
     "citySlug": "coral-springs",
     "cityName": "Coral Springs",
-    "providers": 6,
+    "providers": 7,
     "band": "5-9"
   },
   {
@@ -1756,6 +1780,14 @@
     "city": "NORTH MIAMI BEACH",
     "citySlug": "north-miami-beach",
     "cityName": "North Miami Beach",
+    "providers": 3,
+    "band": "3-4"
+  },
+  {
+    "service": "parent-coaching",
+    "city": "POMPANO BEACH",
+    "citySlug": "pompano-beach",
+    "cityName": "Pompano Beach",
     "providers": 3,
     "band": "3-4"
   },
@@ -2278,6 +2310,22 @@
     "cityName": "Miami",
     "providers": 5,
     "band": "5-9"
+  },
+  {
+    "service": "respite-care",
+    "city": "FORT MYERS",
+    "citySlug": "fort-myers",
+    "cityName": "Fort Myers",
+    "providers": 3,
+    "band": "3-4"
+  },
+  {
+    "service": "respite-care",
+    "city": "ORLANDO",
+    "citySlug": "orlando",
+    "cityName": "Orlando",
+    "providers": 3,
+    "band": "3-4"
   },
   {
     "service": "speech-therapy",
@@ -2900,7 +2948,7 @@
     "city": "TAMPA",
     "citySlug": "tampa",
     "cityName": "Tampa",
-    "providers": 5,
+    "providers": 6,
     "band": "5-9"
   },
   {
