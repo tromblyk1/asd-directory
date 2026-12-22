@@ -90,6 +90,42 @@ Ran as **one transaction** using `events_cleanup_2026-12-22.sql`, through the Su
   - 179 and 189: single past sessions.
 
 
+
+## SCHEDULE UPDATE — rows with no 2027 dates (2026-12-22)
+
+Ran as **one transaction** using `events_schedule_update_2026-12-22.sql`, through the Supabase MCP. The 16 rows were backed up first to `backup_events_before_schedule_update_2026-12-22.json`. The table total is unchanged at 295. The rows stay recurring, and no titles or slugs changed.
+
+**On all 16 rows:**
+- The old `recurrence_pattern` and `time` were added to the end of `verification_notes`. Existing notes were kept.
+- `recurrence_pattern` is now "2027 dates not posted yet, contact CARD before going".
+- `time` is NULL. The card, the Ongoing card and the event page only show a time line when `time` has a value, so it now disappears cleanly.
+
+**Links:**
+- Every row's `website_url` goes to a working CARD page: card.miami.edu, card.miami.edu/adult_services/groups-activities/ or fsucard.com. Each was checked and returns HTTP 200 in a browser.
+- 8 registration links were for sessions that are over (Eventbrite says "This event has ended"), so they were cleared. Each cleared link is recorded in `verification_notes`.
+
+| id | title | registration link cleared | description edited |
+|---|---|---|---|
+| 156 | Walk It Out Wednesday - Tallahassee | yes (FSU CARD 2026 series page) | no |
+| 161 | Support Group for Parents & Family Members of Adults with High Support Needs | none on file | no |
+| 162 | Grupo de Apoyo Para Madres | none on file | no |
+| 166 | Job Club on Zoom | yes (Eventbrite, ended) | yes: removed the Sep/Oct/Nov topic months |
+| 167 | Just for Moms Support Group (Coral Gables) | none on file | no |
+| 168 | Family Support Group | yes (Eventbrite, ended) | no |
+| 171 | Visual Village | yes (Eventbrite, ended) | no |
+| 177 | Social GAAIN (Group for Adults with Autism to Interact and Network) | none on file | yes: removed the fall line-up sentence (Sep/Oct/Nov) |
+| 178 | Support Group for Parents & Family Members of Teens with High Support Needs | yes (Eventbrite, ended) | no |
+| 179 | Collaborations and Professional Practice | yes (Eventbrite, ended) | no |
+| 181 | Adult Support Group | none on file | no |
+| 185 | Body-Double Crew - A Time to Connect and Complete Tasks | yes (Eventbrite, ended) | no |
+| 187 | Virtual Parents and Family Members of Adults Striving for Independence Support Group | none on file | no |
+| 188 | Parents of Teens Striving for Independence | yes (Eventbrite, ended) | no |
+| 189 | Grupo de Apoyo Virtual Para Madres | none on file | no |
+| 195 | Navegando Juntos (Miramar) | none on file | no |
+
+**Note on 179 and 189.** These two are one-time rows (`is_recurring = false`), and they stayed that way. The site only shows `recurrence_pattern` for recurring rows, so the new text is stored but not displayed. Both still appear as past single events (Sep 17 and Oct 2, 2026).
+
+
 ## Duplicate-check audit (2026-12-22)
 
 **Why:** the round-3B duplicate check matched title + date without comparing city. It wrongly dropped Night to Shine at New Life Christian Church, Spring Hill, as a duplicate of the Center Point Night to Shine in Naples. That was caught, the check now also requires the same city, and the event loaded as id 295. Every duplicate drop from rounds 1 and 2 was then re-examined.
