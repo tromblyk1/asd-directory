@@ -314,6 +314,30 @@ export default function FindProviders() {
     return stats;
   }, [providers]);
 
+  // Featured order within each tier: the same daily-seeded Fisher-Yates used for non-featured below, run once
+  // over the FULL featured set (not the filtered list) so filtering, search, the map and Load More only subset
+  // this order and never reshuffle it. Own seed variable, so the non-featured shuffle stream is untouched.
+  // Date is fixed at mount so a visit that crosses UTC midnight keeps its order. (`Map` is the lucide icon here.)
+  const [featuredShuffleDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const featuredRank = useMemo(() => {
+    let seed = 0;
+    for (let i = 0; i < featuredShuffleDate.length; i++) {
+      seed = ((seed << 5) - seed + featuredShuffleDate.charCodeAt(i)) | 0;
+    }
+    const seededRandom = () => {
+      seed = (seed * 16807 + 0) % 2147483647;
+      return (seed & 0x7fffffff) / 2147483647;
+    };
+    const featured = providers.filter(p => p.featured);
+    for (let i = featured.length - 1; i > 0; i--) {
+      const j = Math.floor(seededRandom() * (i + 1));
+      [featured[i], featured[j]] = [featured[j], featured[i]];
+    }
+    const rank: Record<string, number> = {};
+    featured.forEach((p, i) => { rank[String(p.id)] = i; });
+    return rank;
+  }, [providers, featuredShuffleDate]);
+
   // Filter providers
   const bandedResults = useMemo(() => {
     // Normalize spaces and hyphens so "speech therapy" matches the "speech-therapy" slug, etc.
@@ -388,7 +412,8 @@ export default function FindProviders() {
     };
 
     const orderByFeaturedTier = (list: ProviderResource[]): ProviderResource[] => {
-      const featured = list.filter(p => p.featured);
+      const featured = list.filter(p => p.featured)
+        .sort((a, b) => (featuredRank[String(a.id)] ?? 0) - (featuredRank[String(b.id)] ?? 0));
       const nonFeatured = list.filter(p => !p.featured);
       for (let i = nonFeatured.length - 1; i > 0; i--) {
         const j = Math.floor(seededRandom() * (i + 1));
@@ -440,7 +465,7 @@ export default function FindProviders() {
         notListed: orderedNotListed.length,
       },
     };
-  }, [providers, searchTerm, selectedCounties, selectedServices, selectedInsurances]);
+  }, [providers, searchTerm, selectedCounties, selectedServices, selectedInsurances, featuredRank]);
 
   const filteredProviders = bandedResults.ordered;
   const bands = bandedResults.bands;

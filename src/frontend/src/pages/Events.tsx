@@ -761,6 +761,13 @@ export default function Events() {
                                                                                     <ExternalLink className="w-4 h-4 ml-2" />
                                                                                 </Button>
                                                                             </a>
+                                                                        ) : event.slug ? (
+                                                                            <Link to={`/events/${event.slug}`} className="block">
+                                                                                <Button variant="outline" className="w-full h-10 sm:h-9">
+                                                                                    <span className="hidden sm:inline">View Event Details</span>
+                                                                                    <span className="sm:hidden">View Details</span>
+                                                                                </Button>
+                                                                            </Link>
                                                                         ) : null
                                                                     ) : (
                                                                         // Registration IS required
@@ -777,11 +784,28 @@ export default function Events() {
                                                                                 </Button>
                                                                             </a>
                                                                         ) : event.organizer_email ? (
-                                                                            <a href={`mailto:${event.organizer_email}`}>
+                                                                            <div className="space-y-2">
+                                                                                <a href={`mailto:${event.organizer_email}`}>
+                                                                                    <Button variant="outline" className="w-full h-10 sm:h-9">
+                                                                                        Contact for Info
+                                                                                    </Button>
+                                                                                </a>
+                                                                                {event.slug && (
+                                                                                    <Link to={`/events/${event.slug}`} className="block">
+                                                                                        <Button variant="outline" className="w-full h-10 sm:h-9">
+                                                                                            <span className="hidden sm:inline">View Event Details</span>
+                                                                                            <span className="sm:hidden">View Details</span>
+                                                                                        </Button>
+                                                                                    </Link>
+                                                                                )}
+                                                                            </div>
+                                                                        ) : event.slug ? (
+                                                                            <Link to={`/events/${event.slug}`} className="block">
                                                                                 <Button variant="outline" className="w-full h-10 sm:h-9">
-                                                                                    Contact for Info
+                                                                                    <span className="hidden sm:inline">View Event Details</span>
+                                                                                    <span className="sm:hidden">View Details</span>
                                                                                 </Button>
-                                                                            </a>
+                                                                            </Link>
                                                                         ) : null
                                                                     )}
                                                                 </CardContent>
@@ -906,6 +930,13 @@ export default function Events() {
                                                                                     <ExternalLink className="w-4 h-4 ml-2" />
                                                                                 </Button>
                                                                             </a>
+                                                                        ) : event.slug ? (
+                                                                            <Link to={`/events/${event.slug}`} className="block">
+                                                                                <Button variant="outline" className="w-full h-10 sm:h-9">
+                                                                                    <span className="hidden sm:inline">View Event Details</span>
+                                                                                    <span className="sm:hidden">View Details</span>
+                                                                                </Button>
+                                                                            </Link>
                                                                         ) : null
                                                                     ) : (
                                                                         // Registration IS required
@@ -922,11 +953,28 @@ export default function Events() {
                                                                                 </Button>
                                                                             </a>
                                                                         ) : event.organizer_email ? (
-                                                                            <a href={`mailto:${event.organizer_email}`}>
+                                                                            <div className="space-y-2">
+                                                                                <a href={`mailto:${event.organizer_email}`}>
+                                                                                    <Button variant="outline" className="w-full h-10 sm:h-9">
+                                                                                        Contact for Info
+                                                                                    </Button>
+                                                                                </a>
+                                                                                {event.slug && (
+                                                                                    <Link to={`/events/${event.slug}`} className="block">
+                                                                                        <Button variant="outline" className="w-full h-10 sm:h-9">
+                                                                                            <span className="hidden sm:inline">View Event Details</span>
+                                                                                            <span className="sm:hidden">View Details</span>
+                                                                                        </Button>
+                                                                                    </Link>
+                                                                                )}
+                                                                            </div>
+                                                                        ) : event.slug ? (
+                                                                            <Link to={`/events/${event.slug}`} className="block">
                                                                                 <Button variant="outline" className="w-full h-10 sm:h-9">
-                                                                                    Contact for Info
+                                                                                    <span className="hidden sm:inline">View Event Details</span>
+                                                                                    <span className="sm:hidden">View Details</span>
                                                                                 </Button>
-                                                                            </a>
+                                                                            </Link>
                                                                         ) : null
                                                                     )}
                                                                 </CardContent>
