@@ -156,6 +156,14 @@ const insurancePopupInfo: Record<string, { label: string; description: string; s
   'evernorth': { label: 'Evernorth', description: 'Evernorth Behavioral Health', slug: 'evernorth' },
 };
 
+// Scholarships a provider can be tagged with. The filter only lists the ones at least one provider has.
+const scholarshipLabels: Record<string, string> = {
+  'fes-ua': 'FES-UA',
+  'fes-eo': 'FES-EO',
+  'ftc': 'FTC',
+  'pep': 'PEP',
+};
+
 export default function FindProviders() {
   const [searchParams] = useSearchParams();
   
@@ -172,6 +180,15 @@ export default function FindProviders() {
   const [selectedInsurances, setSelectedInsurances] = useState<string[]>(() => {
     const param = searchParams.get('insurance');
     return param ? param.split(',') : [];
+  });
+  const [selectedScholarships, setSelectedScholarships] = useState<string[]>(() => {
+    const param = searchParams.get('scholarship');
+    if (!param) return [];
+    // Accept fes-ua or fes_ua; ignore anything that isn't a known scholarship.
+    return param
+      .split(',')
+      .map(s => s.trim().toLowerCase().replace(/_/g, '-'))
+      .filter(s => s in scholarshipLabels);
   });
   const [countySearchTerm, setCountySearchTerm] = useState('');
   const [visibleCount, setVisibleCount] = useState(PROVIDERS_PER_PAGE);
@@ -224,7 +241,7 @@ export default function FindProviders() {
   // Reset visible count when filters change
   useEffect(() => {
     setVisibleCount(PROVIDERS_PER_PAGE);
-  }, [searchTerm, selectedCounties, selectedServices, selectedInsurances]);
+  }, [searchTerm, selectedCounties, selectedServices, selectedInsurances, selectedScholarships]);
 
   // Query the RESOURCES table where resource_type = 'provider'
   const { data: providers = [], isLoading } = useQuery({
@@ -339,6 +356,17 @@ export default function FindProviders() {
     return rank;
   }, [providers, featuredShuffleDate]);
 
+  // Scholarships that at least one provider is tagged with. A selection only filters while its
+  // scholarship is in this list, so a link to one nobody carries loads the normal page.
+  const availableScholarships = useMemo(() => {
+    return Object.keys(scholarshipLabels).filter(s =>
+      providers.some(p => arrayContainsAny(p.scholarships, [s]))
+    );
+  }, [providers]);
+  const activeScholarships = useMemo(() => {
+    return selectedScholarships.filter(s => availableScholarships.includes(s));
+  }, [selectedScholarships, availableScholarships]);
+
   // Filter providers
   const bandedResults = useMemo(() => {
     // Normalize spaces and hyphens so "speech therapy" matches the "speech-therapy" slug, etc.
@@ -387,7 +415,11 @@ export default function FindProviders() {
       const matchesInsurance = selectedInsurances.length === 0 ||
         insuranceBandOf(provider) !== 'excluded';
 
-      return matchesSearch && matchesCounty && matchesService && matchesInsurance;
+      // Scholarship filter (array-based). Like services, this only keeps providers that carry the tag.
+      const matchesScholarship = activeScholarships.length === 0 ||
+        arrayContainsAny(provider.scholarships, activeScholarships);
+
+      return matchesSearch && matchesCounty && matchesService && matchesInsurance && matchesScholarship;
     });
 
     // Sort: featured by tier (premium → enhanced → basic → other featured), then daily-seeded shuffle for non-featured.
@@ -466,7 +498,7 @@ export default function FindProviders() {
         notListed: orderedNotListed.length,
       },
     };
-  }, [providers, searchTerm, selectedCounties, selectedServices, selectedInsurances, featuredRank]);
+  }, [providers, searchTerm, selectedCounties, selectedServices, selectedInsurances, activeScholarships, featuredRank]);
 
   const filteredProviders = bandedResults.ordered;
   const bands = bandedResults.bands;
@@ -667,7 +699,8 @@ export default function FindProviders() {
     // Check if ONLY county filters are applied (no service or insurance filters)
     const hasOnlyCountyFilters = selectedCounties.length > 0 && 
       selectedServices.length === 0 && 
-      selectedInsurances.length === 0;
+      selectedInsurances.length === 0 &&
+      activeScholarships.length === 0;
     
     // If only county filters, allow up to 1500 providers (MapBoundsUpdater will zoom to fit)
     if (hasOnlyCountyFilters) {
@@ -676,7 +709,7 @@ export default function FindProviders() {
 
     // Otherwise, use the 500 limit
     return matchedProviders.length <= MAX_MAP_PROVIDERS;
-  }, [matchedProviders, locationFilteredProviders, searchCenter, selectedCounties, selectedServices, selectedInsurances]);
+  }, [matchedProviders, locationFilteredProviders, searchCenter, selectedCounties, selectedServices, selectedInsurances, activeScholarships]);
 
   // Visible providers with pagination
   const visibleProviders = useMemo(() => {
@@ -694,6 +727,7 @@ export default function FindProviders() {
     setSelectedCounties([]);
     setSelectedServices([]);
     setSelectedInsurances([]);
+    setSelectedScholarships([]);
     setSearchTerm('');
     setCountySearchTerm('');
     setVisibleCount(PROVIDERS_PER_PAGE);
@@ -717,7 +751,13 @@ export default function FindProviders() {
     );
   };
 
-  const activeFiltersCount = selectedCounties.length + selectedServices.length + selectedInsurances.length;
+  const toggleScholarship = (scholarship: string) => {
+    setSelectedScholarships(prev =>
+      prev.includes(scholarship) ? prev.filter(s => s !== scholarship) : [...prev, scholarship]
+    );
+  };
+
+  const activeFiltersCount = selectedCounties.length + selectedServices.length + selectedInsurances.length + activeScholarships.length;
 
   // Filter panel content (shared between mobile drawer and desktop sidebar)
   const FilterContent = () => (
@@ -744,6 +784,35 @@ export default function FindProviders() {
       )}
 
       <div className="space-y-6">
+        {/* Scholarships Filter - only scholarships at least one provider is tagged with */}
+        {availableScholarships.length > 0 && (
+          <div>
+            <h4 className="text-sm font-semibold text-gray-700 mb-1 uppercase tracking-wide">
+              Scholarships ({availableScholarships.length})
+            </h4>
+            <p className="text-xs text-gray-500 mb-3">
+              Shows providers we know accept it. Others may too, so ask.
+            </p>
+            <div className="space-y-2">
+              {availableScholarships.map((value) => (
+                <div key={value} className="flex items-center space-x-2">
+                  <Checkbox
+                    id={`scholarship-${value}`}
+                    checked={selectedScholarships.includes(value)}
+                    onCheckedChange={() => toggleScholarship(value)}
+                  />
+                  <Label
+                    htmlFor={`scholarship-${value}`}
+                    className="text-sm font-normal cursor-pointer flex-1"
+                  >
+                    {scholarshipLabels[value]}
+                  </Label>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Services Filter */}
         <div>
           <h4 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">
@@ -840,13 +909,14 @@ export default function FindProviders() {
       </div>
 
       {/* Clear All Filters */}
-      {(searchTerm || selectedCounties.length > 0 || selectedServices.length > 0 || selectedInsurances.length > 0 || userLocation) && (
+      {(searchTerm || selectedCounties.length > 0 || selectedServices.length > 0 || selectedInsurances.length > 0 || activeScholarships.length > 0 || userLocation) && (
         <button
           onClick={() => {
             setSearchTerm('');
             setSelectedCounties([]);
             setSelectedServices([]);
             setSelectedInsurances([]);
+            setSelectedScholarships([]);
             setCountySearchTerm('');
             setUserLocation(null);
             setLocationStatus('idle');
@@ -1170,7 +1240,7 @@ export default function FindProviders() {
                       <MapBoundsUpdater 
                         providers={mappableProviders}
                         hasCountyFilters={selectedCounties.length > 0}
-                        hasOtherFilters={selectedServices.length > 0 || selectedInsurances.length > 0}
+                        hasOtherFilters={selectedServices.length > 0 || selectedInsurances.length > 0 || activeScholarships.length > 0}
                       />
                       
                       {/* User location marker */}

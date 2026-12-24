@@ -113,7 +113,13 @@ export default function FindSchools() {
   });
   const [selectedScholarships, setSelectedScholarships] = useState<string[]>(() => {
     const param = searchParams.get('scholarship');
-    return param ? param.split(',') : [];
+    if (!param) return [];
+    // Accept fes-ua, fes_ua and fes_ua_participant; ignore anything that isn't a known scholarship.
+    const valid = scholarshipOptions.map(o => o.value);
+    return param
+      .split(',')
+      .map(s => s.trim().toLowerCase().replace(/-/g, '_').replace(/_participant$/, ''))
+      .filter(s => valid.includes(s));
   });
   const [selectedGrades, setSelectedGrades] = useState<string[]>(() => {
     const param = searchParams.get('grade');
