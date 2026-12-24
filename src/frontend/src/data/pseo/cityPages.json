@@ -20,7 +20,7 @@
     "city": "ORLANDO",
     "citySlug": "orlando",
     "cityName": "Orlando",
-    "providers": 35,
+    "providers": 36,
     "band": "25+"
   },
   {
@@ -36,8 +36,8 @@
     "city": "JACKSONVILLE",
     "citySlug": "jacksonville",
     "cityName": "Jacksonville",
-    "providers": 24,
-    "band": "10-24"
+    "providers": 25,
+    "band": "25+"
   },
   {
     "service": "aba",
@@ -68,7 +68,7 @@
     "city": "MIAMI LAKES",
     "citySlug": "miami-lakes",
     "cityName": "Miami Lakes",
-    "providers": 18,
+    "providers": 19,
     "band": "10-24"
   },
   {
@@ -124,7 +124,7 @@
     "city": "MELBOURNE",
     "citySlug": "melbourne",
     "cityName": "Melbourne",
-    "providers": 10,
+    "providers": 11,
     "band": "10-24"
   },
   {
@@ -377,6 +377,14 @@
   },
   {
     "service": "ados-testing",
+    "city": "GAINESVILLE",
+    "citySlug": "gainesville",
+    "cityName": "Gainesville",
+    "providers": 5,
+    "band": "5-9"
+  },
+  {
+    "service": "ados-testing",
     "city": "CORAL SPRINGS",
     "citySlug": "coral-springs",
     "cityName": "Coral Springs",
@@ -393,9 +401,9 @@
   },
   {
     "service": "ados-testing",
-    "city": "GAINESVILLE",
-    "citySlug": "gainesville",
-    "cityName": "Gainesville",
+    "city": "JACKSONVILLE",
+    "citySlug": "jacksonville",
+    "cityName": "Jacksonville",
     "providers": 4,
     "band": "3-4"
   },
@@ -405,14 +413,6 @@
     "citySlug": "miami-lakes",
     "cityName": "Miami Lakes",
     "providers": 4,
-    "band": "3-4"
-  },
-  {
-    "service": "ados-testing",
-    "city": "JACKSONVILLE",
-    "citySlug": "jacksonville",
-    "cityName": "Jacksonville",
-    "providers": 3,
     "band": "3-4"
   },
   {
@@ -601,6 +601,14 @@
   },
   {
     "service": "group-therapy",
+    "city": "JACKSONVILLE",
+    "citySlug": "jacksonville",
+    "cityName": "Jacksonville",
+    "providers": 10,
+    "band": "10-24"
+  },
+  {
+    "service": "group-therapy",
     "city": "CLEARWATER",
     "citySlug": "clearwater",
     "cityName": "Clearwater",
@@ -613,14 +621,6 @@
     "citySlug": "miami",
     "cityName": "Miami",
     "providers": 9,
-    "band": "5-9"
-  },
-  {
-    "service": "group-therapy",
-    "city": "JACKSONVILLE",
-    "citySlug": "jacksonville",
-    "cityName": "Jacksonville",
-    "providers": 8,
     "band": "5-9"
   },
   {
@@ -697,6 +697,14 @@
   },
   {
     "service": "group-therapy",
+    "city": "PORT ST. LUCIE",
+    "citySlug": "port-st-lucie",
+    "cityName": "Port St. Lucie",
+    "providers": 4,
+    "band": "3-4"
+  },
+  {
+    "service": "group-therapy",
     "city": "JACKSONVILLE BEACH",
     "citySlug": "jacksonville-beach",
     "cityName": "Jacksonville Beach",
@@ -713,9 +721,9 @@
   },
   {
     "service": "group-therapy",
-    "city": "PORT ST. LUCIE",
-    "citySlug": "port-st-lucie",
-    "cityName": "Port St. Lucie",
+    "city": "WEST MELBOURNE",
+    "citySlug": "west-melbourne",
+    "cityName": "West Melbourne",
     "providers": 3,
     "band": "3-4"
   },
@@ -969,6 +977,14 @@
   },
   {
     "service": "mobile-services",
+    "city": "JACKSONVILLE",
+    "citySlug": "jacksonville",
+    "cityName": "Jacksonville",
+    "providers": 10,
+    "band": "10-24"
+  },
+  {
+    "service": "mobile-services",
     "city": "FORT MYERS",
     "citySlug": "fort-myers",
     "cityName": "Fort Myers",
@@ -980,14 +996,6 @@
     "city": "HOLLYWOOD",
     "citySlug": "hollywood",
     "cityName": "Hollywood",
-    "providers": 9,
-    "band": "5-9"
-  },
-  {
-    "service": "mobile-services",
-    "city": "JACKSONVILLE",
-    "citySlug": "jacksonville",
-    "cityName": "Jacksonville",
     "providers": 9,
     "band": "5-9"
   },
@@ -1013,6 +1021,14 @@
     "citySlug": "orlando",
     "cityName": "Orlando",
     "providers": 7,
+    "band": "5-9"
+  },
+  {
+    "service": "mobile-services",
+    "city": "MELBOURNE",
+    "citySlug": "melbourne",
+    "cityName": "Melbourne",
+    "providers": 5,
     "band": "5-9"
   },
   {
@@ -1057,14 +1073,6 @@
   },
   {
     "service": "mobile-services",
-    "city": "MELBOURNE",
-    "citySlug": "melbourne",
-    "cityName": "Melbourne",
-    "providers": 3,
-    "band": "3-4"
-  },
-  {
-    "service": "mobile-services",
     "city": "POMPANO BEACH",
     "citySlug": "pompano-beach",
     "cityName": "Pompano Beach",
@@ -1089,14 +1097,6 @@
   },
   {
     "service": "occupational-therapy",
-    "city": "JACKSONVILLE",
-    "citySlug": "jacksonville",
-    "cityName": "Jacksonville",
-    "providers": 59,
-    "band": "25+"
-  },
-  {
-    "service": "occupational-therapy",
     "city": "TAMPA",
     "citySlug": "tampa",
     "cityName": "Tampa",
@@ -1105,10 +1105,18 @@
   },
   {
     "service": "occupational-therapy",
+    "city": "JACKSONVILLE",
+    "citySlug": "jacksonville",
+    "cityName": "Jacksonville",
+    "providers": 57,
+    "band": "25+"
+  },
+  {
+    "service": "occupational-therapy",
     "city": "ORLANDO",
     "citySlug": "orlando",
     "cityName": "Orlando",
-    "providers": 48,
+    "providers": 47,
     "band": "25+"
   },
   {
@@ -1164,7 +1172,7 @@
     "city": "MELBOURNE",
     "citySlug": "melbourne",
     "cityName": "Melbourne",
-    "providers": 16,
+    "providers": 15,
     "band": "10-24"
   },
   {
@@ -1577,18 +1585,18 @@
   },
   {
     "service": "parent-coaching",
-    "city": "ORLANDO",
-    "citySlug": "orlando",
-    "cityName": "Orlando",
+    "city": "JACKSONVILLE",
+    "citySlug": "jacksonville",
+    "cityName": "Jacksonville",
     "providers": 15,
     "band": "10-24"
   },
   {
     "service": "parent-coaching",
-    "city": "JACKSONVILLE",
-    "citySlug": "jacksonville",
-    "cityName": "Jacksonville",
-    "providers": 14,
+    "city": "ORLANDO",
+    "citySlug": "orlando",
+    "cityName": "Orlando",
+    "providers": 15,
     "band": "10-24"
   },
   {
@@ -1681,6 +1689,14 @@
   },
   {
     "service": "parent-coaching",
+    "city": "PORT ST. LUCIE",
+    "citySlug": "port-st-lucie",
+    "cityName": "Port St. Lucie",
+    "providers": 6,
+    "band": "5-9"
+  },
+  {
+    "service": "parent-coaching",
     "city": "TALLAHASSEE",
     "citySlug": "tallahassee",
     "cityName": "Tallahassee",
@@ -1692,14 +1708,6 @@
     "city": "HIALEAH",
     "citySlug": "hialeah",
     "cityName": "Hialeah",
-    "providers": 5,
-    "band": "5-9"
-  },
-  {
-    "service": "parent-coaching",
-    "city": "PORT ST. LUCIE",
-    "citySlug": "port-st-lucie",
-    "cityName": "Port St. Lucie",
     "providers": 5,
     "band": "5-9"
   },
@@ -1804,7 +1812,7 @@
     "city": "JACKSONVILLE",
     "citySlug": "jacksonville",
     "cityName": "Jacksonville",
-    "providers": 74,
+    "providers": 72,
     "band": "25+"
   },
   {
@@ -1820,7 +1828,7 @@
     "city": "ORLANDO",
     "citySlug": "orlando",
     "cityName": "Orlando",
-    "providers": 49,
+    "providers": 48,
     "band": "25+"
   },
   {
@@ -1881,14 +1889,6 @@
   },
   {
     "service": "physical-therapy",
-    "city": "GAINESVILLE",
-    "citySlug": "gainesville",
-    "cityName": "Gainesville",
-    "providers": 21,
-    "band": "10-24"
-  },
-  {
-    "service": "physical-therapy",
     "city": "TALLAHASSEE",
     "citySlug": "tallahassee",
     "cityName": "Tallahassee",
@@ -1897,10 +1897,18 @@
   },
   {
     "service": "physical-therapy",
+    "city": "GAINESVILLE",
+    "citySlug": "gainesville",
+    "cityName": "Gainesville",
+    "providers": 19,
+    "band": "10-24"
+  },
+  {
+    "service": "physical-therapy",
     "city": "MELBOURNE",
     "citySlug": "melbourne",
     "cityName": "Melbourne",
-    "providers": 20,
+    "providers": 19,
     "band": "10-24"
   },
   {
@@ -2320,14 +2328,6 @@
     "band": "3-4"
   },
   {
-    "service": "respite-care",
-    "city": "ORLANDO",
-    "citySlug": "orlando",
-    "cityName": "Orlando",
-    "providers": 3,
-    "band": "3-4"
-  },
-  {
     "service": "speech-therapy",
     "city": "TAMPA",
     "citySlug": "tampa",
@@ -2348,7 +2348,7 @@
     "city": "JACKSONVILLE",
     "citySlug": "jacksonville",
     "cityName": "Jacksonville",
-    "providers": 50,
+    "providers": 48,
     "band": "25+"
   },
   {
@@ -2356,7 +2356,7 @@
     "city": "ORLANDO",
     "citySlug": "orlando",
     "cityName": "Orlando",
-    "providers": 38,
+    "providers": 37,
     "band": "25+"
   },
   {
@@ -2425,14 +2425,6 @@
   },
   {
     "service": "speech-therapy",
-    "city": "MELBOURNE",
-    "citySlug": "melbourne",
-    "cityName": "Melbourne",
-    "providers": 14,
-    "band": "10-24"
-  },
-  {
-    "service": "speech-therapy",
     "city": "MIAMI LAKES",
     "citySlug": "miami-lakes",
     "cityName": "Miami Lakes",
@@ -2452,6 +2444,14 @@
     "city": "CORAL SPRINGS",
     "citySlug": "coral-springs",
     "cityName": "Coral Springs",
+    "providers": 13,
+    "band": "10-24"
+  },
+  {
+    "service": "speech-therapy",
+    "city": "MELBOURNE",
+    "citySlug": "melbourne",
+    "cityName": "Melbourne",
     "providers": 13,
     "band": "10-24"
   },
@@ -2849,6 +2849,14 @@
   },
   {
     "service": "support-groups",
+    "city": "JACKSONVILLE",
+    "citySlug": "jacksonville",
+    "cityName": "Jacksonville",
+    "providers": 6,
+    "band": "5-9"
+  },
+  {
+    "service": "support-groups",
     "city": "MIAMI",
     "citySlug": "miami",
     "cityName": "Miami",
@@ -2860,14 +2868,6 @@
     "city": "DAVIE",
     "citySlug": "davie",
     "cityName": "Davie",
-    "providers": 5,
-    "band": "5-9"
-  },
-  {
-    "service": "support-groups",
-    "city": "JACKSONVILLE",
-    "citySlug": "jacksonville",
-    "cityName": "Jacksonville",
     "providers": 5,
     "band": "5-9"
   },
