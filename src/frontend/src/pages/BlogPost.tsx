@@ -38,6 +38,7 @@ const categoryColors: Record<string, string> = {
   tips_advice: "bg-orange-100 text-orange-800 border-orange-200",
   advocacy: "bg-red-100 text-red-800 border-red-200",
   guide: "bg-blue-100 text-blue-800 border-blue-200",
+  newsletter: "bg-teal-100 text-teal-800 border-teal-200",
 };
 
 const categoryLabels: Record<string, string> = {
@@ -47,6 +48,7 @@ const categoryLabels: Record<string, string> = {
   tips_advice: "Tips & Advice",
   advocacy: "Advocacy",
   guide: "Guide",
+  newsletter: "Newsletter",
 };
 
 const getCategoryColor = (category: string): string => {
@@ -79,8 +81,10 @@ export default function BlogPostPage() {
   const isComingSoon = post?.content?.includes('## Coming Soon');
   const revised = isRecentlyRevised(post?.created_at, post?.updated_at);
   const isGuide = post?.category === 'guide';
-  const backLink = isGuide ? '/guides' : createPageUrl("Blog");
-  const backText = isGuide ? 'Back to Guides' : 'Back to Stories';
+  const isNewsletter = post?.category === 'newsletter';
+  const backLink = isNewsletter ? '/newsletter' : isGuide ? '/guides' : createPageUrl("Blog");
+  const backText = isNewsletter ? 'All issues' : isGuide ? 'Back to Guides' : 'Back to Stories';
+  const postUrl = `https://floridaautismservices.com/${isNewsletter ? 'newsletter' : 'blog'}/${post?.slug}`;
 
   const sharePost = () => {
     if (post && navigator.share) {
@@ -198,7 +202,7 @@ export default function BlogPostPage() {
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.excerpt} />
         <meta property="og:image" content={post.image_url || ''} />
-        <meta property="og:url" content={`https://floridaautismservices.com/blog/${post.slug}`} />
+        <meta property="og:url" content={postUrl} />
         <meta property="og:type" content="article" />
         <meta property="article:published_time" content={post.created_at} />
         <meta property="article:author" content={post.author} />
@@ -208,7 +212,7 @@ export default function BlogPostPage() {
         <meta name="twitter:description" content={post.excerpt} />
         <meta name="twitter:image" content={post.image_url || ''} />
         
-        <link rel="canonical" href={`https://floridaautismservices.com/blog/${post.slug}`} />
+        <link rel="canonical" href={postUrl} />
 
         <script type="application/ld+json">
           {JSON.stringify({
@@ -233,7 +237,7 @@ export default function BlogPostPage() {
             },
             "mainEntityOfPage": {
               "@type": "WebPage",
-              "@id": `https://floridaautismservices.com/blog/${post.slug}`
+              "@id": postUrl
             }
           })}
         </script>
@@ -252,7 +256,12 @@ export default function BlogPostPage() {
           </div>
         )}
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 -mt-8 sm:mt-12 sm:-mt-16 lg:-mt-20 relative z-10">
+        {/* Newsletter issues have no photo: show a teal band instead */}
+        {isNewsletter && !post.image_url && (
+          <div className="h-32 bg-gradient-to-r from-teal-600 to-cyan-600" />
+        )}
+
+        <div className={`max-w-4xl mx-auto px-4 sm:px-6 ${isNewsletter && !post.image_url ? '-mt-28' : '-mt-8 sm:mt-12 sm:-mt-16 lg:-mt-20'} relative z-10`}>
           <Link to={backLink}>
             <Button variant="ghost" className="text-white hover:bg-white/20 mb-4">
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -325,7 +334,7 @@ export default function BlogPostPage() {
               )}
 
               {/* Content */}
-              <div className="prose prose-lg max-w-none">
+              <div className={`prose prose-lg max-w-none${isNewsletter ? ' break-words' : ''}`}>
                 <ReactMarkdown
                   components={{
                     h1: ({ children }) => <h1 className="text-3xl font-bold mt-8 mb-4">{children}</h1>,
@@ -350,7 +359,7 @@ export default function BlogPostPage() {
                 </ReactMarkdown>
               </div>
 
-              {isGuide && <NewsletterSignup variant="guide" />}
+              {(isGuide || isNewsletter) && <NewsletterSignup variant="guide" />}
             </CardContent>
           </Card>
 
@@ -359,7 +368,7 @@ export default function BlogPostPage() {
             <Link to={backLink}>
               <Button size="lg" variant="outline">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                {isGuide ? 'Browse More Guides' : 'Read More Stories'}
+                {isNewsletter ? 'All issues' : isGuide ? 'Browse More Guides' : 'Read More Stories'}
               </Button>
             </Link>
           </div>

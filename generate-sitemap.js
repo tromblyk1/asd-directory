@@ -28,6 +28,7 @@ const STATIC_PAGES = [
     { path: '/events', priority: '0.8', changefreq: 'daily' },
     { path: '/blog', priority: '0.7', changefreq: 'weekly' },
     { path: '/guides', priority: '0.7', changefreq: 'weekly' },
+    { path: '/newsletter', priority: '0.6', changefreq: 'weekly' },
     { path: '/educational-resources', priority: '0.8', changefreq: 'weekly' },
     { path: '/about', priority: '0.5', changefreq: 'monthly' },
     { path: '/contact', priority: '0.5', changefreq: 'monthly' },
@@ -329,6 +330,13 @@ async function main() {
                 '0.6'
             ));
             guideCount++;
+        } else if (post.category === 'newsletter') {
+            urls.push(generateUrlEntry(
+                `${BASE_URL}/newsletter/${post.slug}`,
+                today,
+                'monthly',
+                '0.5'
+            ));
         } else {
             urls.push(generateUrlEntry(
                 `${BASE_URL}/blog/${post.slug}`,

@@ -14,12 +14,11 @@
   ],
   "eligibility": "Student must be a Florida resident, be eligible for kindergarten through 12th grade (age 3-22 for certain disabilities), and have a qualifying disability including autism spectrum disorder. Student cannot be enrolled full time in public school while using the scholarship.",
   "howToApply": "Apply through Step Up For Students, the scholarship funding organization. Applications require documentation of the student's disability (an IEP or a qualifying diagnosis; a 504 plan alone does not qualify) and proof of Florida residency.",
+  "guideLink": {
+    "label": "Read our full FES-UA guide",
+    "url": "/blog/fes-ua-scholarship-florida-autism-guide"
+  },
   "links": [
-    {
-      "label": "Read our full FES-UA guide",
-      "url": "/blog/fes-ua-scholarship-florida-autism-guide",
-      "description": "How to apply, what it pays for, and what you give up by taking it"
-    },
     {
       "label": "Step Up For Students",
       "url": "https://www.stepupforstudents.org/",

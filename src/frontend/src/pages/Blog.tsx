@@ -51,7 +51,8 @@ export default function Blog() {
         queryKey: ['blog-posts'],
         queryFn: async () => {
             const result = await base44.entities.BlogPost.filter({ published: true }, '-created_date', 100);
-            return result;
+            // Newsletter issues live at /newsletter, not here.
+            return result.filter((p: any) => p.category !== 'newsletter');
         },
         initialData: [],
         staleTime: 0,

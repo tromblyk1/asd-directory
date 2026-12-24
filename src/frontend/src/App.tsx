@@ -12,6 +12,7 @@ import BlogPost from './pages/BlogPost';
 import SubmitResource from './pages/SubmitResource';
 import Donate from './pages/Donate';
 import Guides from './pages/Guides';
+import Newsletter from './pages/Newsletter';
 import SubmitEvent from './pages/SubmitEvent';
 
 // Import new pages
@@ -61,6 +62,8 @@ function App() {
         <Route path="/donate" element={<Donate />} />
         <Route path="/guides" element={<Guides />} />
         <Route path="/guides/:id" element={<BlogPost />} />
+        <Route path="/newsletter" element={<Newsletter />} />
+        <Route path="/newsletter/:id" element={<BlogPost />} />
 
         {/* New Routes */}
         <Route path="/about" element={<About />} />

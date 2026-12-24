@@ -24,6 +24,10 @@ interface ScholarshipData {
     url: string;
     description?: string;
   }>;
+  guideLink?: {
+    label: string;
+    url: string;
+  };
 }
 
 const slugToSchoolFilter: Record<string, string> = {
@@ -68,7 +72,8 @@ export default function ScholarshipDetail() {
             howToApply: (data as any).howToApply,
             benefits: (data as any).benefits,
             requirements: (data as any).requirements,
-            links: (data as any).links || []
+            links: (data as any).links || [],
+            guideLink: (data as any).guideLink
           });
         } else {
           setError('Scholarship information not found');
@@ -270,6 +275,15 @@ export default function ScholarshipDetail() {
                     {scholarship.howToApply}
                   </p>
                 </section>
+              )}
+
+              {/* Link to our own guide, when the data file has one */}
+              {scholarship.guideLink && (
+                <p className="mb-6 sm:mb-8 text-sm sm:text-base">
+                  <Link to={scholarship.guideLink.url} className="font-semibold text-green-700 underline hover:text-green-800">
+                    {scholarship.guideLink.label}
+                  </Link>
+                </p>
               )}
 
               {/* Official Resources Section */}

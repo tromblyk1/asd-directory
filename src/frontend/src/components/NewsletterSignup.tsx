@@ -1,5 +1,6 @@
 import React, { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 // Public Brevo form endpoint (double opt-in). No API key involved.
 const BREVO_FORM_URL =
@@ -22,6 +23,9 @@ export default function NewsletterSignup({ variant = "guide", centered = false }
   const isFooter = variant === "footer";
   const isHero = variant === "hero";
   const isHeader = variant === "header";
+  const { pathname } = useLocation();
+  // The archive link is left off the header variant and off the newsletter pages themselves.
+  const showPastIssues = !isHeader && !pathname.startsWith("/newsletter");
   const panelId = `${id}-panel`;
   const [open, setOpen] = useState(false);
 
@@ -178,6 +182,20 @@ export default function NewsletterSignup({ variant = "guide", centered = false }
       </p>
 
       {formOrSuccess}
+      {showPastIssues && (
+        <p className="mt-2 text-xs sm:text-sm">
+          <Link
+            to="/newsletter"
+            className={
+              isFooter
+                ? "text-blue-100 underline hover:text-white"
+                : "text-teal-700 underline hover:text-teal-800"
+            }
+          >
+            See past issues
+          </Link>
+        </p>
+      )}
     </section>
   );
 }
