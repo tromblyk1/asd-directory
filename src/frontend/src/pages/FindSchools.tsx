@@ -97,8 +97,8 @@ const gradeOptions = [
 // Scholarship options with descriptions
 const scholarshipOptions = [
   { value: 'fes_ua', label: 'FES-UA', description: 'Unique Abilities', tooltip: 'Family Empowerment Scholarship for Unique Abilities - For students with disabilities including autism' },
-  { value: 'fes_eo', label: 'FES-EO', description: 'Educational Options', tooltip: 'Family Empowerment Scholarship for Educational Options - Income-based school choice' },
-  { value: 'ftc', label: 'FTC', description: 'Florida Tax Credit', tooltip: 'Florida Tax Credit Scholarship - For low-income families' },
+  { value: 'fes_eo', label: 'FES-EO', description: 'Educational Options', tooltip: 'Family Empowerment Scholarship for Educational Options - Helps pay for private school, no income limit' },
+  { value: 'ftc', label: 'FTC', description: 'Florida Tax Credit', tooltip: 'Florida Tax Credit Scholarship - Helps pay for private school, no income limit' },
   { value: 'pep', label: 'PEP', description: 'Personalized Education', tooltip: 'Personalized Education Program - Flexible funding for customized learning' },
 ];
 
@@ -797,7 +797,7 @@ export default function FindSchools() {
                     </Link>
                   </TooltipTrigger>
                   <TooltipContent side="bottom" className="max-w-xs hidden sm:block">
-                    <p>Family Empowerment Scholarship for Educational Options - Income-based school choice scholarship</p>
+                    <p>Family Empowerment Scholarship for Educational Options - Helps pay for private school, no income limit</p>
                   </TooltipContent>
                 </Tooltip>
                 <Tooltip>
@@ -807,7 +807,7 @@ export default function FindSchools() {
                     </Link>
                   </TooltipTrigger>
                   <TooltipContent side="bottom" className="max-w-xs hidden sm:block">
-                    <p>Florida Tax Credit Scholarship - For low-income families seeking private school options</p>
+                    <p>Florida Tax Credit Scholarship - Helps pay for private school, no income limit</p>
                   </TooltipContent>
                 </Tooltip>
                 <Tooltip>

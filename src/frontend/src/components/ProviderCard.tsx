@@ -146,8 +146,8 @@ const insuranceBadges: Record<string, { label: string; tooltip: string; link: st
 // Scholarship badge definitions - GREEN colors
 const scholarshipBadges: Record<string, { label: string; tooltip: string; link: string }> = {
   'fes-ua': { label: 'FES-UA', tooltip: 'Family Empowerment Scholarship for Unique Abilities - For students with disabilities including autism', link: '/resources/scholarships/fes-ua' },
-  'fes-eo': { label: 'FES-EO', tooltip: 'Family Empowerment Scholarship for Educational Options - Income-based school choice', link: '/resources/scholarships/fes-eo' },
-  'ftc': { label: 'FTC', tooltip: 'Florida Tax Credit Scholarship - For low-income families', link: '/resources/scholarships/ftc' },
+  'fes-eo': { label: 'FES-EO', tooltip: 'Family Empowerment Scholarship for Educational Options - Helps pay for private school, no income limit', link: '/resources/scholarships/fes-eo' },
+  'ftc': { label: 'FTC', tooltip: 'Florida Tax Credit Scholarship - Helps pay for private school, no income limit', link: '/resources/scholarships/ftc' },
   'pep': { label: 'PEP', tooltip: 'Personalized Education Program - Flexible funding for customized learning', link: '/resources/scholarships/pep' },
 };
 

@@ -228,7 +228,7 @@ export const SERVICE_DEFINITIONS: Record<string, ServiceDefinition> = {
     slug: "fes-eo",
     short: "Supports K-12 school choice for eligible Florida families seeking options.",
     long:
-      "FES-EO assists income-eligible or military-connected families in choosing the best educational setting for their children. Funds may cover private school tuition, transportation, or part-time public school enrollment to expand learning options.",
+      "FES-EO helps Florida families pay for private school. There is no income limit, but lower-income families get priority. Funds may cover private school tuition, transportation, or part-time public school enrollment to expand learning options.",
   },
   ftc: {
     title: "FTC (Florida Tax Credit Scholarship)",

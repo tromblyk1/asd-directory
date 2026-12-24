@@ -28,6 +28,11 @@
       "label": "Florida Department of Education",
       "url": "https://www.fldoe.org/",
       "description": "Official state education agency with scholarship program information"
+    },
+    {
+      "label": "State List of Approved Organizations",
+      "url": "https://www.fldoe.org/schools/school-choice/k-12-scholarship-programs/sfo/",
+      "description": "Florida Department of Education list of state-approved scholarship funding organizations"
     }
   ]
 }

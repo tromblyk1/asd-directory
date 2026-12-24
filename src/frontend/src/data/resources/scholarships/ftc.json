@@ -3,7 +3,7 @@
   "category": "scholarships",
   "title": "Florida Tax Credit Scholarship (FTC)",
   "shortDescription": "Corporate tax credit-funded scholarship providing private school tuition assistance.",
-  "description": "The Florida Tax Credit Scholarship (FTC) program provides scholarships to eligible low-income Florida students to attend participating private schools. Funded through corporate donations that receive tax credits, this program has helped hundreds of thousands of Florida students access private education. While not autism-specific, many families of children with autism utilize FTC scholarships to attend private schools that offer smaller class sizes, individualized attention, or specialized programs.",
+  "description": "The Florida Tax Credit Scholarship (FTC) program provides scholarships to eligible Florida students to attend participating private schools. Funded through corporate donations that receive tax credits, this program has helped hundreds of thousands of Florida students access private education. While not autism-specific, many families of children with autism utilize FTC scholarships to attend private schools that offer smaller class sizes, individualized attention, or specialized programs.",
   "benefits": [
     "Covers private school tuition",
     "Transportation assistance available",
@@ -12,7 +12,7 @@
     "Renewable annually"
   ],
   "eligibility": "Student must be a Florida resident entering kindergarten through 12th grade. There is no income limit, but lower-income families get priority. Priority given to students with prior FTC scholarships and those from lowest income families.",
-  "howToApply": "Apply through Step Up For Students or AAA Scholarship Foundation. Applications require proof of household income, Florida residency, and student eligibility documentation.",
+  "howToApply": "Apply through a state-approved scholarship funding organization, such as Step Up For Students or AAA Scholarship Foundation. You'll need proof of Florida residency and may need proof of your child's age. Income information is only needed if you want income-based priority.",
   "links": [
     {
       "label": "Step Up For Students",
@@ -28,6 +28,11 @@
       "label": "Florida Department of Education",
       "url": "https://www.fldoe.org/",
       "description": "Official state education agency with scholarship program information"
+    },
+    {
+      "label": "State List of Approved Organizations",
+      "url": "https://www.fldoe.org/schools/school-choice/k-12-scholarship-programs/sfo/",
+      "description": "Florida Department of Education list of state-approved scholarship funding organizations"
     }
   ]
 }

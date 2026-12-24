@@ -67,14 +67,14 @@ const scholarshipBadges = [
     key: 'fes_eo_participant', 
     label: 'FES-EO', 
     color: 'bg-green-100 text-green-800 border-green-200 hover:bg-green-200',
-    tooltip: 'Family Empowerment Scholarship for Educational Options - Income-based school choice scholarship',
+    tooltip: 'Family Empowerment Scholarship for Educational Options - Helps pay for private school, no income limit',
     link: '/resources/scholarships/fes-eo'
   },
   { 
     key: 'ftc_participant', 
     label: 'FTC', 
     color: 'bg-green-100 text-green-800 border-green-200 hover:bg-green-200',
-    tooltip: 'Florida Tax Credit Scholarship - For low-income families seeking private school options',
+    tooltip: 'Florida Tax Credit Scholarship - Helps pay for private school, no income limit',
     link: '/resources/scholarships/ftc'
   },
   { 
