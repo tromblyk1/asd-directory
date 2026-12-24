@@ -77,11 +77,11 @@ const categories = [
 
 // "What's New" rows in the homepage hero, in display order. Swap items here.
 const WHATS_NEW = [
+  { label: "New Guide", title: "What to Do If Your ABA Center Closes", to: "/guides/aba-center-closed-florida-guide" },
   { label: "News", title: "Florida's Blue Envelope Opens January 1", to: "/blog/florida-blue-envelope-autism-january-2027" },
   { label: "New Guide", title: "FES-UA Scholarship Guide", to: "/guides/fes-ua-scholarship-florida-autism-guide" },
   { label: "Updated Guide", title: "Florida Medicaid Waiver (iBudget) Guide", to: "/blog/florida-medicaid-waiver-guide" },
   { label: "News", title: "SSI Goes Up December 31", to: "/blog/ssi-increase-2027-florida-autism-families" },
-  { label: "Newsletter", title: "FLASpoint Issue #4", to: "/newsletter/flaspoint-issue-4" },
 ];
 
 export default function Home() {
