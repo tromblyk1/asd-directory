@@ -6,6 +6,7 @@ import {
   Plus, DollarSign, Menu, X, Search, Mail, GraduationCap, Info, MessageSquare, School, CalendarPlus, Baby
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 // All nav items in flat list (used by mobile menu)
 const navigationItems = [
@@ -193,6 +194,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <p className="text-blue-100 leading-relaxed text-sm sm:text-base">
                 Connecting Florida's neurodivergent community with resources, support, and understanding.
               </p>
+              <NewsletterSignup variant="footer" />
             </div>
             
             <div>

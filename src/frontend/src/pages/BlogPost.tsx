@@ -8,6 +8,7 @@ import { Calendar, User, ArrowLeft, Share2, Clock, AlertCircle } from "lucide-re
 import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import ReactMarkdown from "react-markdown";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { format } from "date-fns";
 import { Helmet } from 'react-helmet-async';
 import { isRecentlyRevised } from "@/lib/utils";
@@ -348,6 +349,8 @@ export default function BlogPostPage() {
                   {post.content}
                 </ReactMarkdown>
               </div>
+
+              {isGuide && <NewsletterSignup variant="guide" />}
             </CardContent>
           </Card>
 
