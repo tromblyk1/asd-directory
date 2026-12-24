@@ -7,6 +7,7 @@ import {
   BookOpen, Stethoscope, Shield, GraduationCap,
   ArrowRight, Heart, Users, Award, Church, Baby, ExternalLink
 } from 'lucide-react';
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 // Services - matches database services array values
 const servicesList = [
@@ -254,7 +255,7 @@ export default function EducationalResources() {
 
       <div className="min-h-screen bg-gradient-to-b from-orange-50 to-white pb-12">
         {/* Header - MOBILE OPTIMIZED */}
-        <header className="bg-gradient-to-r from-orange-600 to-red-600 text-white py-8 sm:py-10 lg:py-12">
+        <header className="relative bg-gradient-to-r from-orange-600 to-red-600 text-white py-8 sm:py-10 lg:py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             {/* Mobile: stacked layout, Desktop: side-by-side */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
@@ -270,6 +271,7 @@ export default function EducationalResources() {
                 </p>
               </div>
             </div>
+            <NewsletterSignup variant="header" />
           </div>
         </header>
 

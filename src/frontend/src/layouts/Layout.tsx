@@ -73,7 +73,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main className="min-h-screen">{children}</main>
         <footer className="bg-gradient-to-r from-blue-900 to-green-900 text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center text-blue-100 text-sm">
-            <p>&copy; 2025 Florida Autism Services. Built with love for the neurodivergent community.</p>
+            <p>&copy; 2026 Florida Autism Services. Built with love for the neurodivergent community.</p>
           </div>
         </footer>
       </div>

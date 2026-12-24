@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 export default function About() {
   const aboutSchema = {
@@ -77,6 +78,7 @@ export default function About() {
             <p className="text-base sm:text-lg lg:text-xl text-blue-100">
               The story behind Florida's most comprehensive autism resource directory
             </p>
+            <NewsletterSignup variant="header" centered />
           </div>
         </header>
 

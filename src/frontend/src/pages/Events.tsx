@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/tooltip";
 import { format } from "date-fns";
 import { EventVerificationBadge } from "@/components/EventVerificationBadge";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 type EventCategory = 'sensory-friendly' | 'support-groups' | 'educational' | 'social' | 'fundraiser' | 'professional-development' | 'recreational' | 'awareness' | 'community' | 'conference' | 'expo' | 'festival' | 'walk-run' | 'other';
 
@@ -409,7 +410,7 @@ export default function Events() {
 
             <div className="min-h-screen bg-gradient-to-b from-green-50 to-white pb-8 sm:pb-12">
                 {/* Header - Mobile optimized */}
-                <header className="bg-gradient-to-r from-green-600 to-blue-600 text-white py-8 sm:py-10 lg:py-12">
+                <header className="relative bg-gradient-to-r from-green-600 to-blue-600 text-white py-8 sm:py-10 lg:py-12">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6">
                         <div className="flex items-center gap-3 sm:gap-4">
                             <div className="w-10 h-10 sm:w-14 sm:h-14 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0" role="img" aria-label="Calendar icon">
@@ -423,6 +424,7 @@ export default function Events() {
                                 </p>
                             </div>
                         </div>
+                        <NewsletterSignup variant="header" />
                     </div>
                 </header>
 

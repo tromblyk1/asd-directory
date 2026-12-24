@@ -17,6 +17,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 interface BlogPost {
   id: number;
@@ -101,7 +102,7 @@ export default function Guides() {
       </Helmet>
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white pb-12">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-teal-600 text-white py-8 sm:py-10 lg:py-12">
+      <div className="relative bg-gradient-to-r from-blue-600 to-teal-600 text-white py-8 sm:py-10 lg:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
             <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/20 rounded-xl flex items-center justify-center">
@@ -114,6 +115,7 @@ export default function Guides() {
               </p>
             </div>
           </div>
+          <NewsletterSignup variant="header" />
         </div>
       </div>
 

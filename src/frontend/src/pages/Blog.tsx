@@ -19,6 +19,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { format } from "date-fns";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 const categoryColors = {
     success_story: "bg-green-100 text-green-800 border-green-200",
@@ -169,7 +170,7 @@ export default function Blog() {
 
             <div className="min-h-screen bg-gradient-to-b from-orange-50 to-white pb-8 sm:pb-12">
                 {/* Header - Mobile optimized */}
-                <header className="bg-gradient-to-r from-orange-600 to-purple-600 text-white py-8 sm:py-10 lg:py-12">
+                <header className="relative bg-gradient-to-r from-orange-600 to-purple-600 text-white py-8 sm:py-10 lg:py-12">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6">
                         <div className="flex items-center gap-3 sm:gap-4">
                             <div className="w-10 h-10 sm:w-14 sm:h-14 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0" role="img" aria-label="Blog icon">
@@ -183,6 +184,7 @@ export default function Blog() {
                                 </p>
                             </div>
                         </div>
+                        <NewsletterSignup variant="header" />
                     </div>
                 </header>
 

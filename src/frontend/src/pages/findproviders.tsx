@@ -11,6 +11,7 @@ import { ProviderCard, ProviderResource } from '@/components/ProviderCard';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 const PROVIDERS_PER_PAGE = 50;
 const DEFAULT_SEARCH_RADIUS = 25; // miles
@@ -896,7 +897,7 @@ export default function FindProviders() {
       </Helmet>
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-8 sm:py-10 lg:py-12">
+      <div className="relative bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-8 sm:py-10 lg:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
             <Stethoscope className="w-8 h-8 sm:w-10 sm:h-10" />
@@ -953,6 +954,7 @@ export default function FindProviders() {
               </Tooltip>
             </div>
           </TooltipProvider>
+          <NewsletterSignup variant="header" />
         </div>
       </div>
 

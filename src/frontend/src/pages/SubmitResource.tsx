@@ -21,6 +21,7 @@ import { Link } from "react-router-dom";
 import { useSiteStats } from "@/hooks/useSiteStats";
 import { getStripeLink, isStripeLinkConfigured, type StripeLinkKey } from "@/lib/stripeLinks";
 import { trackUpsellEvent } from "@/lib/trackListing";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 // Service options for Healthcare Providers
 const HEALTHCARE_SERVICES = [
@@ -530,7 +531,7 @@ export default function SubmitResource() {
         </Helmet>
         <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white pb-12">
             {/* Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-green-600 text-white py-8 sm:py-10 lg:py-12">
+            <div className="relative bg-gradient-to-r from-blue-600 to-green-600 text-white py-8 sm:py-10 lg:py-12">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6">
                     <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
                         <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/20 rounded-xl flex items-center justify-center">
@@ -543,6 +544,7 @@ export default function SubmitResource() {
                             </p>
                         </div>
                     </div>
+                    <NewsletterSignup variant="header" />
                 </div>
             </div>
 

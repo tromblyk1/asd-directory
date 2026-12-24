@@ -20,6 +20,7 @@ import {
     TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { SocialLinksDisplay } from "@/components/SocialLinksDisplay";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 // Church table structure from Supabase
 interface ChurchData {
@@ -476,7 +477,7 @@ export default function FaithResources() {
 
             <div className="min-h-screen bg-gray-50">
                 {/* Header */}
-                <div className="bg-gradient-to-r from-rose-500 to-pink-600 text-white py-8 sm:py-10 lg:py-12">
+                <div className="relative bg-gradient-to-r from-rose-500 to-pink-600 text-white py-8 sm:py-10 lg:py-12">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6">
                         <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
                             <Church className="w-8 h-8 sm:w-10 sm:h-10" />
@@ -499,6 +500,7 @@ export default function FaithResources() {
                                 Special Programs
                             </span>
                         </div>
+                        <NewsletterSignup variant="header" />
                     </div>
                 </div>
 

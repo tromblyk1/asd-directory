@@ -11,6 +11,7 @@ import { SchoolCard, School } from '../components/SchoolCard';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 const SCHOOLS_PER_PAGE = 50;
 const DEFAULT_SEARCH_RADIUS = 25; // miles
@@ -768,7 +769,7 @@ export default function FindSchools() {
       
       <div className="min-h-screen bg-gray-50">
         {/* Header */}
-        <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-8 sm:py-10 lg:py-12">
+        <div className="relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-8 sm:py-10 lg:py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
               <GraduationCap className="w-8 h-8 sm:w-10 sm:h-10" />
@@ -824,6 +825,7 @@ export default function FindSchools() {
                 </span>
               </div>
             </TooltipProvider>
+            <NewsletterSignup variant="header" />
           </div>
         </div>
 
