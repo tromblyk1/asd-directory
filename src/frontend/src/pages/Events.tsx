@@ -714,7 +714,7 @@ export default function Events() {
                                                                         {event.recurrence_pattern && (
                                                                             <div className="flex items-center gap-2">
                                                                                 <Calendar className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-                                                                                <span className="truncate">{event.recurrence_pattern}</span>
+                                                                                <span className="sm:truncate">{event.recurrence_pattern}</span>
                                                                             </div>
                                                                         )}
                                                                         {event.time && (
@@ -725,7 +725,7 @@ export default function Events() {
                                                                         )}
                                                                         <div className="flex items-center gap-2">
                                                                             <MapPin className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-                                                                            <span className="truncate">{event.venue_name ? `${event.venue_name}, ${event.city}` : event.city}</span>
+                                                                            <span className="sm:truncate">{event.venue_name ? `${event.venue_name}, ${event.city}` : event.city}</span>
                                                                         </div>
                                                                     </div>
 
@@ -877,7 +877,7 @@ export default function Events() {
                                                                     <div className="space-y-1.5 sm:space-y-2 mb-3 sm:mb-4 text-sm text-gray-600">
                                                                         <div className="flex items-center gap-2">
                                                                             <Calendar className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-                                                                            <time dateTime={event.date} className="truncate">
+                                                                            <time dateTime={event.date} className="sm:truncate">
                                                                                 <span className="hidden sm:inline">{format(new Date(event.date + 'T12:00:00'), 'EEEE, MMMM d, yyyy')}</span>
                                                                                 <span className="sm:hidden">{format(new Date(event.date + 'T12:00:00'), 'EEE, MMM d, yyyy')}</span>
                                                                             </time>
@@ -890,7 +890,7 @@ export default function Events() {
                                                                         )}
                                                                         <div className="flex items-center gap-2">
                                                                             <MapPin className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-                                                                            <span className="truncate">{event.venue_name ? `${event.venue_name}, ${event.city}` : event.city}</span>
+                                                                            <span className="sm:truncate">{event.venue_name ? `${event.venue_name}, ${event.city}` : event.city}</span>
                                                                         </div>
                                                                     </div>
 
