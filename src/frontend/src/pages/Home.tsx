@@ -75,6 +75,15 @@ const categories = [
   },
 ];
 
+// "What's New" rows in the homepage hero, in display order. Swap items here.
+const WHATS_NEW = [
+  { label: "News", title: "Florida's Blue Envelope Opens January 1", to: "/blog/florida-blue-envelope-autism-january-2027" },
+  { label: "New Guide", title: "FES-UA Scholarship Guide", to: "/guides/fes-ua-scholarship-florida-autism-guide" },
+  { label: "Updated Guide", title: "Florida Medicaid Waiver (iBudget) Guide", to: "/blog/florida-medicaid-waiver-guide" },
+  { label: "News", title: "SSI Goes Up December 31", to: "/blog/ssi-increase-2027-florida-autism-families" },
+  { label: "Newsletter", title: "FLASpoint Issue #4", to: "/newsletter/flaspoint-issue-4" },
+];
+
 export default function Home() {
   const { data: upcomingEvents = [] } = useQuery({
     queryKey: ['upcoming-events'],
@@ -189,7 +198,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-blue-500 to-green-500 opacity-95" />
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1200')] bg-cover bg-center opacity-10" />
           
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-24">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-24 xl:pb-32">
             <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between xl:gap-8">
             <div className="max-w-3xl">
               <Badge className="mb-4 sm:mb-6 bg-white/20 text-white border-white/30 text-xs sm:text-sm px-3 sm:px-4 py-1">
@@ -209,23 +218,28 @@ export default function Home() {
                 inclusive programs, and supportive services.
               </p>
 
-              {/* New Guide Announcement */}
-              <Link to="/blog/florida-medicaid-waiver-guide" className="inline-block mt-6 sm:mt-8">
-                <div className="group flex items-center gap-4 bg-white/15 backdrop-blur-sm border border-white/30 rounded-xl px-6 py-4 hover:bg-white/25 transition-all duration-300 cursor-pointer">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex-shrink-0">
-                    <Sparkles className="w-6 h-6 text-white" />
+              {/* What's New */}
+              <div className="mt-6 sm:mt-8 w-full sm:max-w-xl bg-white/15 backdrop-blur-sm border border-white/30 rounded-xl overflow-hidden">
+                <div className="flex items-center gap-2 px-4 py-2">
+                  <div className="flex items-center justify-center w-6 h-6 rounded-md bg-gradient-to-br from-amber-400 to-orange-500 flex-shrink-0">
+                    <Sparkles className="w-3.5 h-3.5 text-white" aria-hidden="true" />
                   </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300">Updated Guide</span>
-                    </div>
-                    <p className="text-base sm:text-lg font-semibold text-white group-hover:text-blue-100 transition-colors">
-                      Florida Medicaid Waiver (iBudget) Guide
-                    </p>
-                  </div>
-                  <ArrowRight className="w-6 h-6 text-white/70 group-hover:text-white group-hover:translate-x-1 transition-all flex-shrink-0" />
+                  <h2 className="text-sm sm:text-base font-bold text-white">What's New</h2>
                 </div>
-              </Link>
+                <ul className="border-t border-white/20 divide-y divide-white/20">
+                  {WHATS_NEW.map((item) => (
+                    <li key={item.to}>
+                      <Link to={item.to} className="group flex items-center gap-3 px-4 py-1 sm:py-2 min-h-[44px] sm:min-h-0 hover:bg-white/25 transition-all duration-300">
+                        <span className="flex-1 min-w-0 sm:flex sm:items-baseline sm:gap-3">
+                          <span className="block sm:w-28 sm:flex-shrink-0 text-[11px] leading-4 sm:text-xs font-bold uppercase tracking-wider text-amber-300">{item.label}</span>
+                          <span className="block text-sm leading-5 sm:text-base font-semibold text-white group-hover:text-blue-100 transition-colors">{item.title}</span>
+                        </span>
+                        <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 group-hover:text-white group-hover:translate-x-1 transition-all flex-shrink-0" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
             <div className="w-full mt-6 sm:mt-8 xl:mt-0 xl:w-[400px] xl:flex-shrink-0">
               <NewsletterSignup variant="hero" />
