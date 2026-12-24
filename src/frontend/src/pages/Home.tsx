@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { format } from "date-fns";
 
 const categories = [
@@ -189,7 +190,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1200')] bg-cover bg-center opacity-10" />
           
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-24">
-            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+            <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between xl:gap-8">
             <div className="max-w-3xl">
               <Badge className="mb-4 sm:mb-6 bg-white/20 text-white border-white/30 text-xs sm:text-sm px-3 sm:px-4 py-1">
                 <Heart className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" aria-hidden="true" />
@@ -209,22 +210,25 @@ export default function Home() {
               </p>
 
               {/* New Guide Announcement */}
-              <Link to="/blog/financial-planning-checklist-florida-special-needs" className="inline-block mt-6 sm:mt-8">
+              <Link to="/blog/florida-medicaid-waiver-guide" className="inline-block mt-6 sm:mt-8">
                 <div className="group flex items-center gap-4 bg-white/15 backdrop-blur-sm border border-white/30 rounded-xl px-6 py-4 hover:bg-white/25 transition-all duration-300 cursor-pointer">
                   <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex-shrink-0">
                     <Sparkles className="w-6 h-6 text-white" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300">New Guide</span>
+                      <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300">Updated Guide</span>
                     </div>
                     <p className="text-base sm:text-lg font-semibold text-white group-hover:text-blue-100 transition-colors">
-                      Financial Planning Checklist for Florida Special Needs Families
+                      Florida Medicaid Waiver (iBudget) Guide
                     </p>
                   </div>
                   <ArrowRight className="w-6 h-6 text-white/70 group-hover:text-white group-hover:translate-x-1 transition-all flex-shrink-0" />
                 </div>
               </Link>
+            </div>
+            <div className="w-full mt-6 sm:mt-8 xl:mt-0 xl:w-[400px] xl:flex-shrink-0">
+              <NewsletterSignup variant="hero" />
             </div>
             </div>
           </div>

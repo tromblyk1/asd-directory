@@ -189,7 +189,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   alt="Florida Autism Services" 
                   className="h-8 sm:h-10 w-auto"
                 />
-                <h3 className="text-lg sm:text-xl font-bold">Florida Autism Services</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-white">Florida Autism Services</h3>
               </div>
               <p className="text-blue-100 leading-relaxed text-sm sm:text-base">
                 Connecting Florida's neurodivergent community with resources, support, and understanding.
@@ -198,7 +198,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
             
             <div>
-              <h4 className="font-semibold mb-3 sm:mb-4 text-base sm:text-lg">Quick Links</h4>
+              <h4 className="font-semibold mb-3 sm:mb-4 text-base sm:text-lg text-white">Quick Links</h4>
               <ul className="space-y-1.5 sm:space-y-2 text-sm sm:text-base">
                 <li><Link to="/providers" className="text-blue-100 hover:text-white transition-colors">Find Providers</Link></li>
                 <li><Link to="/schools" className="text-blue-100 hover:text-white transition-colors">Find Schools</Link></li>
@@ -214,7 +214,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
             
             <div>
-              <h4 className="font-semibold mb-3 sm:mb-4 text-base sm:text-lg">Get Involved</h4>
+              <h4 className="font-semibold mb-3 sm:mb-4 text-base sm:text-lg text-white">Get Involved</h4>
               <ul className="space-y-1.5 sm:space-y-2 text-sm sm:text-base">
                 <li><Link to={createPageUrl("Donate")} className="text-blue-100 hover:text-white transition-colors">Support Our Mission</Link></li>
                 <li><Link to="/submit-provider" className="text-blue-100 hover:text-white transition-colors">Submit Provider</Link></li>
@@ -233,7 +233,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
           
           <div className="border-t border-white/20 pt-6 sm:pt-8 text-center text-blue-100 text-sm sm:text-base">
-            <p>&copy; 2025 Florida Autism Services. Built with love for the neurodivergent community.</p>
+            <p>&copy; 2026 Florida Autism Services. Built with love for the neurodivergent community.</p>
             <p className="mt-2 text-xs sm:text-sm">Celebrating neurodiversity across the Sunshine State</p>
           </div>
         </div>

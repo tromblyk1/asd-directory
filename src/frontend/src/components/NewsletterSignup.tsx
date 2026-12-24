@@ -7,8 +7,8 @@ const BREVO_FORM_URL =
 type Status = "idle" | "submitting" | "success" | "error";
 
 interface NewsletterSignupProps {
-  /** "footer" = compact, for the dark site footer. "guide" = boxed, for the end of a guide. */
-  variant?: "footer" | "guide";
+  /** "footer" = compact, for the dark site footer. "guide" = boxed, for the end of a guide. "hero" = white card, for the homepage hero. */
+  variant?: "footer" | "guide" | "hero";
 }
 
 export default function NewsletterSignup({ variant = "guide" }: NewsletterSignupProps) {
@@ -17,6 +17,7 @@ export default function NewsletterSignup({ variant = "guide" }: NewsletterSignup
   const headingId = `${id}-heading`;
   const [status, setStatus] = useState<Status>("idle");
   const isFooter = variant === "footer";
+  const isHero = variant === "hero";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -41,6 +42,8 @@ export default function NewsletterSignup({ variant = "guide" }: NewsletterSignup
       className={
         isFooter
           ? "mt-6"
+          : isHero
+          ? "p-5 sm:p-6 rounded-xl bg-white shadow-xl"
           : "mt-10 p-5 sm:p-6 rounded-lg border border-teal-200 bg-teal-50"
       }
     >
@@ -52,7 +55,7 @@ export default function NewsletterSignup({ variant = "guide" }: NewsletterSignup
             : "text-xl font-bold text-gray-900 mb-2"
         }
       >
-        FLASpoint
+        {isHero ? "Get FLASpoint" : "FLASpoint"}
       </h4>
       <p
         className={
@@ -61,7 +64,9 @@ export default function NewsletterSignup({ variant = "guide" }: NewsletterSignup
             : "text-gray-700 text-sm sm:text-base mb-4"
         }
       >
-        Florida autism news, resources, and updates that matter to families. Free, every two weeks.
+        {isHero
+          ? "Florida autism news, deadlines, and resources. Free, every two weeks."
+          : "Florida autism news, resources, and updates that matter to families. Free, every two weeks."}
       </p>
 
       {status === "success" ? (
@@ -88,7 +93,7 @@ export default function NewsletterSignup({ variant = "guide" }: NewsletterSignup
               required
               autoComplete="email"
               placeholder="Email address"
-              className="sm:flex-1 min-w-0 h-10 rounded-md border border-gray-300 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className={`sm:flex-1 min-w-0 h-10 rounded-md border border-gray-300 bg-white px-3 ${isHero ? "text-base" : "text-sm"} text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-teal-500`}
             />
             <button
               type="submit"
