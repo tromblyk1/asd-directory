@@ -123,6 +123,20 @@ const scholarshipDisplayInfo: Record<string, { title: string; slug: string; desc
   'hope': { title: 'Hope Scholarship', slug: 'hope', description: 'School choice scholarship' },
 };
 
+// render.php puts the row it drew the page from into the HTML. It is used for the first
+// display only, and only when its slug matches this page; the query refetches right away.
+function readEmbeddedProvider(slug?: string): ProviderResource | undefined {
+  if (!slug || typeof document === 'undefined') return undefined;
+  try {
+    const text = document.getElementById('fas-embedded-provider')?.textContent;
+    if (!text) return undefined;
+    const row = JSON.parse(text);
+    return row && row.slug === slug ? (row as ProviderResource) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export default function ProviderDetail() {
   const { slug } = useParams<{ slug: string }>();
   const [MapComponent, setMapComponent] = useState<any>(null);
@@ -161,6 +175,8 @@ export default function ProviderDetail() {
       return (data as ProviderResource) ?? null;
     },
     enabled: !!slug,
+    initialData: () => readEmbeddedProvider(slug),
+    initialDataUpdatedAt: 0,
   });
 
   useEffect(() => {
