@@ -94,6 +94,8 @@ export default function ScholarshipDetail() {
   
   const findSchoolsUrl = schoolFilter ? `/schools?scholarship=${schoolFilter}` : '/schools';
   const findProvidersUrl = providerFilter ? `/providers?scholarship=${providerFilter}` : '/providers';
+  // Only FES-UA has providers tagged with it, so only that page offers the provider search.
+  const showFindProviders = slug === 'fes-ua';
 
   if (loading) {
     return (
@@ -320,7 +322,7 @@ export default function ScholarshipDetail() {
           </Card>
 
           {/* Dual CTAs - Schools and Providers - MOBILE OPTIMIZED */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8">
+          <div className={`grid grid-cols-1 ${showFindProviders ? 'sm:grid-cols-2 ' : ''}gap-4 sm:gap-6 mt-6 sm:mt-8`}>
             {/* Find Schools CTA */}
             <Card className="border-none shadow-xl bg-gradient-to-br from-green-600 to-emerald-600">
               <CardContent className="p-5 sm:p-6 lg:p-8 text-center text-white">
@@ -339,6 +341,7 @@ export default function ScholarshipDetail() {
             </Card>
 
             {/* Find Providers CTA */}
+            {showFindProviders && (
             <Card className="border-none shadow-xl bg-gradient-to-br from-blue-600 to-cyan-600">
               <CardContent className="p-5 sm:p-6 lg:p-8 text-center text-white">
                 <Stethoscope className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-3 sm:mb-4 opacity-90" />
@@ -354,6 +357,7 @@ export default function ScholarshipDetail() {
                 </Link>
               </CardContent>
             </Card>
+            )}
           </div>
         </main>
       </div>

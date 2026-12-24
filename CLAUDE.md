@@ -426,6 +426,12 @@ simply-healthcare, community-care-plan, curative
 ## Scholarships (scholarships[] array)
 fes-ua, fes-eo, ftc, pep
 
+**The Find Providers scholarship filter was brought back on 2026-12-24 at Keith's request**
+(it had been removed on 2026-08-21). It only lists scholarships that at least one provider
+has, so today it shows FES-UA alone; others appear on their own if providers are tagged later.
+The list comes from `scholarshipLabels` in `findproviders.tsx`, and `/providers?scholarship=fes-ua`
+opens the page with the box checked.
+
 ---
 
 # BUILD & DEPLOY
