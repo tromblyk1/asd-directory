@@ -2,8 +2,8 @@
   "slug": "fes-eo",
   "category": "scholarships",
   "title": "Family Empowerment Scholarship for Educational Options (FES-EO)",
-  "shortDescription": "Income-based Florida scholarship for private school tuition for K-12 students.",
-  "description": "The Family Empowerment Scholarship for Educational Options (FES-EO) provides scholarships for eligible Florida students to attend participating private schools. This income-based scholarship expands school choice for families who might not otherwise be able to afford private school tuition. While not specifically designed for students with disabilities, many families of children with autism use this scholarship to access private schools that better meet their child's needs.",
+  "shortDescription": "Florida scholarship for private school tuition for K-12 students. There is no income limit, but lower-income families get priority.",
+  "description": "The Family Empowerment Scholarship for Educational Options (FES-EO) provides scholarships for eligible Florida students to attend participating private schools. This scholarship expands school choice for families who might not otherwise be able to afford private school tuition. There is no income limit, but lower-income families get priority. While not specifically designed for students with disabilities, many families of children with autism use this scholarship to access private schools that better meet their child's needs.",
   "benefits": [
     "Covers private school tuition costs",
     "Access to participating private schools statewide",
@@ -11,8 +11,8 @@
     "Can be combined with other funding sources",
     "Renewable annually while eligibility continues"
   ],
-  "eligibility": "Student must be a Florida resident entering kindergarten through 12th grade. Family income must be at or below 400% of the federal poverty level. Your child doesn't have to leave public school to apply, but must be withdrawn from public school and enrolled full-time in a participating private school before the scholarship can be funded.",
-  "howToApply": "Apply through Step Up For Students or AAA Scholarship Foundation, the approved scholarship funding organizations. Required documents include proof of income, Florida residency, and student age/grade eligibility.",
+  "eligibility": "Your child must be a Florida resident and eligible to enroll in kindergarten through 12th grade in a Florida public school. There is no income limit, but lower-income families get priority. Your child doesn't have to leave public school to apply, but must be withdrawn from public school and enrolled full-time in a participating private school before the scholarship can be funded.",
+  "howToApply": "Apply through a state-approved scholarship funding organization: Step Up For Students, AAA Scholarship Foundation, or Sunshine State Kids. You'll need proof of Florida residency and proof of your child's age. Proof of income is only needed if you want income-based priority.",
   "links": [
     {
       "label": "Step Up For Students",
