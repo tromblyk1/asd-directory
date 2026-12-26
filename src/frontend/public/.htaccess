@@ -17,16 +17,13 @@
   RewriteRule ^providers/speech-works-pediatric-therapy-orange-city-2750-enterprise-rd-orange-city-fl-10281/?$ /providers/speech-works-pediatric-therapy-orange-city-fl-10281 [R=301,L]
   RewriteRule ^providers/easterseals-northeast-central-florida-new-smyrna-beach-fl-10554/?$ /providers/easterseals-at-edgars-farm-new-smyrna-beach-fl [R=301,L]
 
-  # TEST (2026-12-24): these six addresses are filled in by render.php before any
-  # JavaScript runs (the last one is a deleted listing and returns 404). To undo, delete
-  # these six rules. They sit above the RewriteCond pair below on purpose: those two
-  # conditions apply only to the rule that directly follows them.
-  RewriteRule ^providers/aba-therapy-evolution-hialeah-fl-6693/?$ render.php [L]
-  RewriteRule ^providers/function-first-florida-melbourne-fl-10759/?$ render.php [L]
-  RewriteRule ^providers/positive-steps-aba-1912-dairy-rd-west-melbourne-fl-9271/?$ render.php [L]
-  RewriteRule ^providers/behavior-basics-inc-brevard-office-melbourne-fl-9786/?$ render.php [L]
-  RewriteRule ^providers/nicklaus-childrens-hospital-orthopedic-institute-miami-fl-10411/?$ render.php [L]
-  RewriteRule ^providers/hca-florida-behavioral-health-specialists-gainesville-gainesville-fl-7162/?$ render.php [L]
+  # Provider detail pages (/providers/<slug>, one segment, lowercase letters, digits and
+  # hyphens only) are filled in by render.php before any JavaScript runs; a listing that
+  # is not in the database gets a real 404. /providers itself and the service + city pages
+  # (/providers/<service>/<city>) do not match. To undo, delete this one rule. It sits
+  # above the RewriteCond pair below on purpose: those two conditions apply only to the
+  # rule that directly follows them.
+  RewriteRule ^providers/[a-z0-9-]+/?$ render.php [L]
 
   # Don't rewrite files or directories that exist
   RewriteCond %{REQUEST_FILENAME} !-f

@@ -2,8 +2,8 @@
 // render.php — fills the built index.html with a provider page's own head tags and
 // content before any JavaScript runs.
 //
-// TEST SCOPE (2026-12-24): reached only through the explicit per-address rules in
-// .htaccess. Every other URL still gets index.html from the catch-all rule.
+// Reached only through the provider detail rule in .htaccess (/providers/<slug>).
+// Every other URL still gets index.html from the catch-all rule.
 //
 // Rules this script must keep:
 //   - 404 only when Supabase answers successfully and the row is not there.
@@ -11,8 +11,9 @@
 //   - Only the public (anon) Supabase key. Only the columns the page displays.
 //   - Head tags carry data-rh="true" so react-helmet-async takes them over instead of
 //     adding duplicates.
-// The text and tags below mirror src/pages/ProviderDetail.tsx; the label maps mirror
-// ProviderDetail.tsx and components/ServiceTag.tsx. Change them together.
+// The text and tags below mirror src/pages/ProviderDetail.tsx. The service, insurance and
+// scholarship names come from render-labels.php, which tools/generate_render_labels.mjs
+// writes from ProviderDetail.tsx and components/ServiceTag.tsx before every build.
 
 // A file that includes this one may preset these three (used for testing only).
 // A web request cannot set them.
@@ -28,155 +29,6 @@ const FAS_PROVIDER_COLUMNS = [
     'website', 'latitude', 'longitude', 'services', 'insurances', 'scholarships', 'verified',
     'description', 'rating', 'user_ratings_total', 'featured', 'featured_tier', 'image_url',
     'facebook_url', 'instagram_url', 'youtube_url', 'linkedin_url',
-];
-
-// database slug => [title, ServiceTag slug]  (ProviderDetail.tsx serviceDisplayInfo)
-const FAS_SERVICE_INFO = [
-    'aba' => ['ABA Therapy', 'aba-therapy'],
-    'speech-therapy' => ['Speech Therapy', 'speech-therapy'],
-    'occupational-therapy' => ['Occupational Therapy', 'occupational-therapy'],
-    'physical-therapy' => ['Physical Therapy', 'physical-therapy'],
-    'feeding-therapy' => ['Feeding Therapy', 'feeding-therapy'],
-    'music-therapy' => ['Music Therapy', 'music-therapy'],
-    'dir-floortime' => ['DIR/Floortime', 'dir-floortime'],
-    'aac' => ['AAC', 'aac'],
-    'respite-care' => ['Respite Care', 'respite-care'],
-    'life-skills' => ['Life Skills', 'life-skills'],
-    'residential-program' => ['Residential Program', 'residential-program'],
-    'animal-therapy' => ['Animal Therapy', 'animal-therapy'],
-    'pharmacogenetic-testing' => ['Pharmacogenetic Testing', 'pharmacogenetic-testing'],
-    'autism-travel' => ['Autism Travel', 'autism-travel'],
-    'executive-function-coaching' => ['Executive Function Coaching', 'executive-function-coaching'],
-    'parent-coaching' => ['Parent Coaching', 'parent-coaching'],
-    'tutoring' => ['Tutoring', 'tutoring'],
-    'group-therapy' => ['Group Therapy', 'group-therapy'],
-    'ados-testing' => ['ADOS Testing', 'ados-testing'],
-    'support-groups' => ['Support Groups', 'support-groups'],
-    'financial-planning' => ['Financial Planning', 'financial-planning'],
-    'virtual-therapy' => ['Virtual Therapy', 'virtual-therapy'],
-    'mobile-services' => ['Mobile Services', 'mobile-services'],
-    'art-therapy' => ['Art Therapy', 'art-therapy'],
-    'supported-employment' => ['Supported Employment', 'supported-employment'],
-    'adult-day-training' => ['Adult Day Training', 'adult-day-training'],
-    'supported-living' => ['Supported Living', 'supported-living'],
-    'prevocational-training' => ['Prevocational Training', 'prevocational-training'],
-    'in-home-nursing' => ['In-Home Nursing', 'in-home-nursing'],
-    'recreation-programs' => ['Recreation Programs', 'recreation-programs'],
-];
-
-// (ProviderDetail.tsx insuranceDisplayInfo)
-const FAS_INSURANCE_INFO = [
-    'accepts-most-insurances' => ['Accepts Most Insurances', 'accepts-most-insurances'],
-    'florida-medicaid' => ['Florida Medicaid', 'florida-medicaid'],
-    'medicare' => ['Medicare', 'medicare'],
-    'aetna' => ['Aetna', 'aetna'],
-    'cigna' => ['Cigna', 'cigna'],
-    'tricare' => ['TRICARE', 'tricare'],
-    'humana' => ['Humana', 'humana'],
-    'florida-blue' => ['Florida Blue', 'florida-blue'],
-    'unitedhealthcare' => ['UnitedHealthcare', 'unitedhealthcare'],
-    'wellcare' => ['WellCare', 'wellcare'],
-    'molina' => ['Molina', 'molina-healthcare'],
-    'sunshine-health' => ['Sunshine Health', 'sunshine-health'],
-    'florida-kidcare' => ['Florida KidCare', 'florida-kidcare'],
-];
-
-// (ProviderDetail.tsx scholarshipDisplayInfo)
-const FAS_SCHOLARSHIP_INFO = [
-    'fes-ua' => ['FES-UA', 'fes-ua'],
-    'fes-eo' => ['FES-EO', 'fes-eo'],
-    'ftc' => ['FTC', 'ftc'],
-    'pep' => ['PEP', 'pep'],
-    'hope' => ['Hope Scholarship', 'hope'],
-];
-
-// ServiceTag slug => [name, colour classes]  (ServiceTag.tsx SERVICE_METADATA)
-const FAS_TAG_META = [
-    'aba-therapy' => ['ABA Therapy', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'speech-therapy' => ['Speech Therapy', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'occupational-therapy' => ['Occupational Therapy', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'physical-therapy' => ['Physical Therapy', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'feeding-therapy' => ['Feeding Therapy', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'music-therapy' => ['Music Therapy', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'dir-floortime' => ['DIR/Floortime', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'aac' => ['AAC', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'respite-care' => ['Respite Care', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'life-skills' => ['Life Skills', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'residential-program' => ['Residential Program', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'animal-therapy' => ['Animal Therapy', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'financial-planning' => ['Financial Planning', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'pharmacogenetic-testing' => ['Pharmacogenetic Testing', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'autism-travel' => ['Autism Travel', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'executive-function-coaching' => ['Executive Function Coaching', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'parent-coaching' => ['Parent Coaching', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'tutoring' => ['Tutoring', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'group-therapy' => ['Group Therapy', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'ados-testing' => ['ADOS Testing', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'faith-based' => ['Faith-Based Support', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'support-groups' => ['Support Groups', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'virtual-therapy' => ['Virtual Therapy', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'mobile-services' => ['Mobile Services', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'transportation' => ['Transportation', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'skilled-nursing' => ['Skilled Nursing', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'respiratory-care' => ['Respiratory Care', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'art-therapy' => ['Art Therapy', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'afterschool-program' => ['Afterschool Program', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'supported-employment' => ['Supported Employment', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'adult-day-training' => ['Adult Day Training', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'supported-living' => ['Supported Living', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'prevocational-training' => ['Prevocational Training', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'in-home-nursing' => ['In-Home Nursing', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'recreation-programs' => ['Recreation Programs', 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200'],
-    'accepts-most-insurances' => ['Accepts Most Insurances', 'bg-white text-purple-700 border-2 border-purple-300 hover:bg-purple-50'],
-    'florida-medicaid' => ['Florida Medicaid', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'medicare' => ['Medicare', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'aetna' => ['Aetna', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'cigna' => ['Cigna', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'tricare' => ['TRICARE', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'humana' => ['Humana', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'florida-blue' => ['Florida Blue', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'unitedhealthcare' => ['UnitedHealthcare', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'florida-healthcare-plans' => ['Florida Healthcare Plans', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'wellcare' => ['WellCare', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'molina' => ['Molina Healthcare', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'sunshine-health' => ['Sunshine Health', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'early-steps' => ['Early Steps', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'childrens-medical-services' => ['CMS - Sunshine', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'avmed' => ['AvMed', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'oscar' => ['Oscar Health', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'allegiance' => ['Allegiance', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'evernorth' => ['Evernorth', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'florida-kidcare' => ['Florida KidCare', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'simply-healthcare' => ['Simply Healthcare', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'community-care-plan' => ['Community Care Plan', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'curative' => ['Curative', 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200'],
-    'pep' => ['PEP', 'bg-green-100 text-green-800 border-green-200 hover:bg-green-200'],
-    'pep-scholarship' => ['PEP Scholarship', 'bg-green-100 text-green-800 border-green-200 hover:bg-green-200'],
-    'fes-ua' => ['FES-UA', 'bg-green-100 text-green-800 border-green-200 hover:bg-green-200'],
-    'fes-eo' => ['FES-EO', 'bg-green-100 text-green-800 border-green-200 hover:bg-green-200'],
-    'ftc' => ['FTC', 'bg-green-100 text-green-800 border-green-200 hover:bg-green-200'],
-    'ftc-scholarship' => ['FTC Scholarship', 'bg-green-100 text-green-800 border-green-200 hover:bg-green-200'],
-    'cognia' => ['COGNIA', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'acsi' => ['ACSI', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'fcis' => ['FCIS', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'faccs' => ['FACCS', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'cgacs' => ['CGACS', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'flocs' => ['FLOCS', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'aisf' => ['AISF', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'fccpsa' => ['FCCPSA', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'csf' => ['CSF', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'flga-lcms' => ['FLGA-LCMS', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'acts' => ['ACTS', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'cita' => ['CITA', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'nipsa' => ['NIPSA', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'welssa' => ['WELSSA', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'cobis' => ['COBIS', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'ams' => ['AMS', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'fkc' => ['FKC', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'icaa' => ['ICAA', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'ncsa' => ['NCSA', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'csi' => ['CSI', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
-    'fccap' => ['FCCAP', 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200'],
 ];
 
 const FAS_STAR_PATH = 'M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z';
@@ -306,6 +158,18 @@ $rootMarker = '<div id="root"></div>';
 if (substr_count($shell, $rootMarker) !== 1 || substr_count($shell, '</head>') !== 1) {
     fas_send_shell($shell);
 }
+
+// Names for the tags. If the generated file is missing or incomplete: normal shell.
+$labels = @include __DIR__ . '/render-labels.php';
+foreach (['services', 'insurances', 'scholarships', 'tags'] as $labelKey) {
+    if (!is_array($labels) || !isset($labels[$labelKey]) || !is_array($labels[$labelKey]) || count($labels[$labelKey]) === 0) {
+        fas_send_shell($shell);
+    }
+}
+define('FAS_SERVICE_INFO', $labels['services']);       // database slug => [title, ServiceTag slug]
+define('FAS_INSURANCE_INFO', $labels['insurances']);
+define('FAS_SCHOLARSHIP_INFO', $labels['scholarships']);
+define('FAS_TAG_META', $labels['tags']);               // ServiceTag slug => [name, colour classes]
 
 $result = fas_lookup_provider($RENDER_SUPABASE_URL, $RENDER_SUPABASE_KEY, $slug);
 if (!$result['ok']) {
@@ -459,6 +323,27 @@ if ($website !== '') {
     $info .= '<div class="flex items-start gap-3">' . $rowIcon . '<div><p class="font-medium text-gray-900">Website</p>'
         . '<a href="' . fas_e($websiteHref) . '" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:text-teal-700 inline-flex items-center gap-1">Visit Website<span class="w-3 h-3"></span></a></div></div>';
 }
+// Social media row: featured listings only, same order and classes as SocialLinksDisplay.
+$socialConfig = [
+    'facebook_url' => ['Facebook', 'bg-blue-100 hover:bg-blue-200 text-blue-600'],
+    'instagram_url' => ['Instagram', 'bg-pink-100 hover:bg-pink-200 text-pink-600'],
+    'youtube_url' => ['YouTube', 'bg-red-600 hover:bg-red-700 text-white'],
+    'linkedin_url' => ['LinkedIn', 'bg-blue-100 hover:bg-blue-200 text-blue-700'],
+];
+$socialUrls = [];
+foreach ($socialConfig as $column => $unused) {
+    if (is_string($p[$column] ?? null) && $p[$column] !== '') $socialUrls[$column] = $p[$column];
+}
+if ($featuredTier !== null && count($socialUrls) > 0) {
+    $socialLinks = '';
+    foreach ($socialUrls as $column => $url) {
+        if (trim($url) === '') continue;
+        $socialLinks .= '<a href="' . fas_e(strncmp($url, 'http', 4) === 0 ? $url : 'https://' . $url) . '" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full '
+            . $socialConfig[$column][1] . ' flex items-center justify-center transition-colors" aria-label="Visit ' . $socialConfig[$column][0] . '"><span class="w-4 h-4"></span></a>';
+    }
+    $info .= '<div class="flex items-start gap-3">' . $rowIcon . '<div><p class="font-medium text-gray-900">Social Media</p>'
+        . ($socialLinks !== '' ? '<div class="flex items-center gap-2 ">' . $socialLinks . '</div>' : '') . '</div></div>';
+}
 if ($description !== '') {
     // Featured tiers cap the description length, as the React page does.
     $limit = $featuredTier === 'enhanced' ? 1000 : ($featuredTier === 'basic' ? 500 : null);
@@ -466,7 +351,22 @@ if ($description !== '') {
     $info .= '<div class="pt-4 border-t border-gray-100"><p class="text-gray-600 leading-relaxed text-sm sm:text-base">' . fas_e($shown) . '</p></div>';
 }
 
-$main = '<div class="' . $card . '"><div class="p-4 sm:p-6 lg:p-8">'
+// Featured tiers get a coloured border on this card, and the higher two a photo.
+$infoCard = '<div class="' . $card . '">';
+if ($featuredTier === 'premium') {
+    $infoCard = '<div class="rounded-xl border bg-card text-card-foreground shadow-xl overflow-hidden" style="border:3px solid transparent;'
+        . 'background-image:linear-gradient(to bottom, #fffbeb, #ffffff 40%, #fffbeb), linear-gradient(135deg, #f59e0b, #d97706, #b45309, #d97706, #f59e0b);'
+        . 'background-origin:border-box;background-clip:padding-box, border-box">';
+} elseif ($featuredTier !== null) {
+    $infoCard = '<div class="rounded-xl border bg-card text-card-foreground shadow-xl" style="border:2px solid #d97706">';
+}
+$imageUrl = is_string($p['image_url'] ?? null) ? $p['image_url'] : '';
+if (($featuredTier === 'enhanced' || $featuredTier === 'premium') && $imageUrl !== '') {
+    $infoCard .= '<img src="' . fas_e($imageUrl) . '" alt="' . fas_e($name !== '' ? $name : 'Provider') . '" class="w-full '
+        . ($featuredTier === 'premium' ? 'h-56' : 'h-48') . ' object-cover">';
+}
+
+$main = $infoCard . '<div class="p-4 sm:p-6 lg:p-8">'
     . '<h2 class="text-lg sm:text-xl font-bold text-gray-900 mb-4 sm:mb-6">Provider Information</h2>'
     . '<div class="space-y-4">' . $info . '</div></div></div>'
     . fas_tag_cards($services, FAS_SERVICE_INFO, 'service', 'Services Offered')

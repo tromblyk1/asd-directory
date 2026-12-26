@@ -6,6 +6,7 @@
   "scripts": {
     "validate:links": "node tools/validateResourceLinks.mjs",
     "dev": "vite",
+    "prebuild": "node ../../tools/generate_render_labels.mjs",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
