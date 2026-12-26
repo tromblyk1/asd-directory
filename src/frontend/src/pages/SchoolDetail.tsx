@@ -37,6 +37,20 @@ const scholarshipNames: Record<string, string> = {
   'hope': 'HOPE Scholarship'
 };
 
+// render.php embeds the row it drew the page from. Use it only for the first paint, and
+// only when it is the row for this address.
+function readEmbeddedSchool(slug?: string): School | undefined {
+  if (!slug || typeof document === 'undefined') return undefined;
+  try {
+    const text = document.getElementById('fas-embedded-school')?.textContent;
+    if (!text) return undefined;
+    const row = JSON.parse(text);
+    return row && row.slug === slug ? (row as School) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export default function SchoolDetail() {
   const { slug } = useParams<{ slug: string }>();
   const [MapComponent, setMapComponent] = useState<any>(null);
@@ -74,6 +88,8 @@ export default function SchoolDetail() {
       return (data as School) ?? null;
     },
     enabled: !!slug,
+    initialData: () => readEmbeddedSchool(slug),
+    initialDataUpdatedAt: 0,
   });
 
   const copyEmail = async (email: string) => {

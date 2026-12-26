@@ -25,6 +25,11 @@
   # rule that directly follows them.
   RewriteRule ^providers/[a-z0-9-]+/?$ render.php [L]
 
+  # School detail pages (/schools/<slug>, one segment, lowercase letters, digits and
+  # hyphens only) get the same treatment; a school that is not in the database gets a
+  # real 404. /schools itself (Find Schools) does not match. To undo, delete this one rule.
+  RewriteRule ^schools/[a-z0-9-]+/?$ render.php [L]
+
   # Don't rewrite files or directories that exist
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

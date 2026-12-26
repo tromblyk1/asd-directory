@@ -109,7 +109,7 @@ const insuranceDisplayInfo: Record<string, { title: string; slug: string }> = {
   'florida-blue': { title: 'Florida Blue', slug: 'florida-blue' },
   'unitedhealthcare': { title: 'UnitedHealthcare', slug: 'unitedhealthcare' },
   'wellcare': { title: 'WellCare', slug: 'wellcare' },
-  'molina': { title: 'Molina', slug: 'molina-healthcare' },
+  'molina': { title: 'Molina', slug: 'molina' },
   'sunshine-health': { title: 'Sunshine Health', slug: 'sunshine-health' },
   'florida-kidcare': { title: 'Florida KidCare', slug: 'florida-kidcare' },
 };

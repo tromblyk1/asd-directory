@@ -298,7 +298,7 @@ const SERVICE_METADATA: Record<string, {
     type: 'insurance',
   },
   'molina': {
-    name: 'Molina Healthcare',
+    name: 'Molina',
     description: 'Managed care insurance',
     color: 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200',
     type: 'insurance',
